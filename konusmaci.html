@@ -31,7 +31,7 @@
       --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
       --font-serif: Georgia, 'Times New Roman', serif;
       --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-      --read-size: 20px;
+      --read-size: 16px;
     }
 
     [data-theme="light"] {
@@ -189,7 +189,7 @@
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 18px 18px 26px;
+      padding: 14px 14px 22px;
       touch-action: pan-y;
     }
 
@@ -211,11 +211,11 @@
 
     .slide-heading {
       font-family: var(--font-serif);
-      font-size: 23px;
+      font-size: 18px;
       font-weight: 700;
       line-height: 1.25;
       color: var(--text);
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .anchor-strip {
@@ -227,12 +227,12 @@
 
     .anchor-chip {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 600;
       color: var(--text-secondary);
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 4px 8px;
+      padding: 3px 7px;
       border-radius: 6px;
     }
 
@@ -241,9 +241,9 @@
       border: 1px solid rgba(116, 180, 158, 0.35);
       border-left: 4px solid var(--tech);
       border-radius: 8px;
-      padding: 10px 12px;
-      margin-bottom: 16px;
-      font-size: 13.5px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
       line-height: 1.45;
       color: var(--text);
     }
@@ -260,13 +260,13 @@
 
     .speech-body {
       font-size: var(--read-size);
-      line-height: 1.72;
+      line-height: 1.6;
       color: var(--text);
       letter-spacing: 0.005em;
     }
 
     .speech-body p + p {
-      margin-top: 16px;
+      margin-top: 12px;
     }
 
     .speech-body p.is-transition {
@@ -490,6 +490,7 @@
       height: auto;
       overflow-y: auto;
       overscroll-behavior-y: auto;
+      scroll-behavior: smooth;
     }
 
     html:not(.has-js) .app,
@@ -503,48 +504,144 @@
     }
 
     .static-fallback {
-      max-width: 680px;
+      max-width: 640px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 0 12px 44px;
       background: var(--bg);
       color: var(--text);
     }
 
-    .static-header {
-      padding: 16px;
-      margin-bottom: 18px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
+    .static-sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin: 0 -12px 12px;
+      padding: 8px 12px;
+      background: rgba(27, 18, 13, 0.96);
+      border-bottom: 1px solid var(--border-strong);
     }
 
-    .static-badge {
+    .static-sticky-title {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--accent);
       margin-bottom: 6px;
     }
 
-    .static-header h1 {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      margin-bottom: 8px;
+    .static-pills {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
     }
 
-    .static-hint {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--text-secondary);
+    .static-pill {
+      flex: 0 0 auto;
+      min-width: 30px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 6px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .static-slide {
-      padding: 18px 16px;
-      margin-bottom: 16px;
-      border-radius: 14px;
+      scroll-margin-top: 66px;
+      padding: 14px 13px;
+      margin-bottom: 14px;
+      border-radius: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
+    }
+
+    .static-slide-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .static-pos-badge {
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .static-sec-text {
+      flex: 1;
+      min-width: 110px;
+    }
+
+    .static-next-card {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .static-arrow {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .static-top-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .static-slide-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .static-nav-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 7px;
+    }
+
+    .static-nav-btn.is-disabled {
+      opacity: 0.4;
     }
 
   </style>
@@ -552,28 +649,40 @@
 <body>
   <!-- JS kapalı mobil görüntüleyiciler (iPhone QuickLook, WhatsApp önizleme, Android HTML Görüntüleyici) için tam statik sürüm -->
   <main class="static-fallback" id="static-fallback" aria-label="Nmap Konuşmacı Metinleri">
-    <header class="static-header">
-      <div class="static-badge">NMAP (NETWORK MAPPER) · KONUŞMACI METİNLERİ</div>
-      <h1>Atakan Albayrak · 13 Slayt</h1>
-      <p class="static-hint">Önizleme modunda tüm 13 slayt aşağıda sıralıdır. Etkileşimli zamanlayıcı ve kaydırma modu için dosyayı <strong>Chrome</strong> veya <strong>Safari</strong> ile açın.</p>
-    </header>
+    <nav class="static-sticky-bar" id="top-index" aria-label="Hızlı Slayt Geçişi">
+      <div class="static-sticky-title">NMAP · 13 SLAYT</div>
+      <div class="static-pills"><a class="static-pill" href="#slayt-01">01</a><a class="static-pill" href="#slayt-02">02</a><a class="static-pill" href="#slayt-03">03</a><a class="static-pill" href="#slayt-04">04</a><a class="static-pill" href="#slayt-05">05</a><a class="static-pill" href="#slayt-06">06</a><a class="static-pill" href="#slayt-07">07</a><a class="static-pill" href="#slayt-08">08</a><a class="static-pill" href="#slayt-09">09</a><a class="static-pill" href="#slayt-10">10</a><a class="static-pill" href="#slayt-11">11</a><a class="static-pill" href="#slayt-12">12</a><a class="static-pill" href="#slayt-13">13</a></div>
+    </nav>
       <section class="static-slide" id="slayt-01">
-        <div class="slide-meta-row">
-          <span>SLAYT 01 / 13 · KAPAK · GİRİŞ</span>
-          <span class="dur-badge">[~0 dk 30 sn]</span>
+        <div class="static-slide-top">
+          <span class="static-pos-badge">SLAYT 01 / 13</span>
+          <span class="static-sec-text">KAPAK · GİRİŞ</span>
+          <span class="dur-badge">[~0 dk 30 sn] · 49 klm</span>
         </div>
         <h2 class="slide-heading">Nmap (Network Mapper)</h2>
         <div class="anchor-strip"><span class="anchor-chip">Atakan Albayrak</span><span class="anchor-chip">24 Aralık</span><span class="anchor-chip">3D Ağ Küresi</span></div>
-        <div class="cue-box"><strong>Sahne / Etkileşim İpucu</strong><span>Slayt açıldığında sağdaki 3D çift halkalı ağ küresi ve radar taraması döner; sakin bir tempoyla giriş yap.</span></div>
+        <div class="cue-box"><strong>Sahne İpucu</strong><span>Slayt açıldığında sağdaki 3D çift halkalı ağ küresi ve radar taraması döner; sakin bir tempoyla giriş yap.</span></div>
         <div class="speech-body">
           <p>Merhaba hocam, merhaba arkadaşlar. Ben Atakan Albayrak. Bugün Web Güvenliği ve Sızma Testi kapsamında ağ keşfi ve port analizi için kullanılan Nmap <span class="pron">(En-mep)</span>, yani Network Mapper <span class="pron">(Netvörk Mepır)</span> yazılımını tanıtacağım.</p>
           <p class="is-transition">Bu sunumda Nmap’in geliştirilme amacını, temel tarama özelliklerini, kullanım alanlarını, web güvenliği komutlarını ve gerçek bir tarama çıktısının nasıl yorumlandığını aktaracağım.</p>
         </div>
+        <a class="static-next-card" href="#slayt-02">
+          <div>
+            <div class="next-label">Sıradaki Slayt</div>
+            <div class="next-title">02. Nmap Nedir? Geliştirilme Amacı</div>
+          </div>
+          <span class="static-arrow">→</span>
+        </a>
+        <div class="static-slide-foot">
+          <span class="static-nav-btn is-disabled">← Başlangıç</span>
+          <a class="static-nav-btn" href="#top-index">↑ Slaytlar</a>
+        </div>
       </section>
       <section class="static-slide" id="slayt-02">
-        <div class="slide-meta-row">
-          <span>SLAYT 02 / 13 · KRİTER 1 · KULLANIM AMACI</span>
-          <span class="dur-badge">[~0 dk 55 sn]</span>
+        <div class="static-slide-top">
+          <span class="static-pos-badge">SLAYT 02 / 13</span>
+          <span class="static-sec-text">KRİTER 1 · KULLANIM AMACI</span>
+          <span class="dur-badge">[~0 dk 55 sn] · 106 klm</span>
         </div>
         <h2 class="slide-heading">Nmap Nedir? Geliştirilme Amacı</h2>
         <div class="anchor-strip"><span class="anchor-chip">1997 Phrack #51</span><span class="anchor-chip">Fyodor</span><span class="anchor-chip">v7.99</span><span class="anchor-chip">NPSL</span></div>
@@ -582,90 +691,174 @@
           <p>Nmap <span class="pron">(En-mep)</span>, bir ağdaki aktif cihazları, açık portları ve çalışan servisleri görünür kılan ücretsiz ve açık kaynaklı bir ağ tarayıcısıdır. İlk kez 1997 yılında Gordon &quot;Fyodor&quot; <span class="pron">(Fiyodor)</span> Lyon tarafından Phrack <span class="pron">(Frek)</span> dergisinin 51. sayısında yayımlandı; bugün C, C++ ve Lua <span class="pron">(Lu-a)</span> altyapısıyla 7.99 serisinde Linux <span class="pron">(Linuks)</span>, Windows ve macOS <span class="pron">(Mek-o-es)</span> üzerinde çalışıyor.</p>
           <p class="is-transition">Yazılım, Nmap Public Source License <span class="pron">(En-pi-es-el)</span> lisansıyla bireysel ve kurumsal denetimlerde ücretsiz kullanılır; yalnızca başka bir ticari ürünün içine gömülecekse OEM <span class="pron">(O-i-em)</span> lisansı gerekir. Bir sistem yöneticisi ya da güvenlik uzmanı olarak ağda hangi cihazların ayakta olduğunu ve hangi portların dış dünyaya açık kaldığını görmeden güvenliği yönetemezsiniz. Nmap tek bir sunucudan binlerce IP’lik kurumsal ağlara kadar bu saldırı yüzeyini haritalar.</p>
         </div>
+        <a class="static-next-card" href="#slayt-03">
+          <div>
+            <div class="next-label">Sıradaki Slayt</div>
+            <div class="next-title">03. Sızma Testi Zincirinde Nmap’in Yeri</div>
+          </div>
+          <span class="static-arrow">→</span>
+        </a>
+        <div class="static-slide-foot">
+          <a class="static-nav-btn" href="#slayt-01">← Slayt 01</a>
+          <a class="static-nav-btn" href="#top-index">↑ Slaytlar</a>
+        </div>
       </section>
       <section class="static-slide" id="slayt-03">
-        <div class="slide-meta-row">
-          <span>SLAYT 03 / 13 · SINIF İÇİ KONUMLANDIRMA</span>
-          <span class="dur-badge">[~1 dk 00 sn]</span>
+        <div class="static-slide-top">
+          <span class="static-pos-badge">SLAYT 03 / 13</span>
+          <span class="static-sec-text">SINIF İÇİ KONUMLANDIRMA</span>
+          <span class="dur-badge">[~1 dk 00 sn] · 97 klm</span>
         </div>
         <h2 class="slide-heading">Sızma Testi Zincirinde Nmap’in Yeri</h2>
         <div class="anchor-strip"><span class="anchor-chip">Keşif (İlk Adım)</span><span class="anchor-chip">Burp / ZAP</span><span class="anchor-chip">SQLmap</span><span class="anchor-chip">Metasploit</span></div>
-        <div class="cue-box"><strong>Sahne / Etkileşim İpucu</strong><span>Üstteki 3D izometrik boru hattında Nmap’ten Burp, SQLmap ve Metasploit’e akan 8080/http ve report.xml paketlerini işaret et.</span></div>
+        <div class="cue-box"><strong>Sahne İpucu</strong><span>Üstteki 3D izometrik boru hattında Nmap’ten Burp, SQLmap ve Metasploit’e akan 8080/http ve report.xml paketlerini işaret et.</span></div>
         <div class="speech-body">
           <p>Aynı ders kapsamında Burp Suite <span class="pron">(Börp Süit)</span>, OWASP ZAP <span class="pron">(O-vasp Zep)</span>, SQLmap <span class="pron">(Es-kü-el-mep)</span> ve Metasploit <span class="pron">(Metasployt)</span> gibi araçlar da yer alıyor. Tüm sızma testi sürecini dört halkalı bir zincir gibi düşünürsek, Nmap en baştaki ilk adımdır; yani keşif ve bilgi toplama aşamasıdır.</p>
           <p class="is-transition">Nmap hedefte 80 veya 443 dışında örneğin 8080 ya da 8443 gibi unutulmuş bir web portu olduğunu gösterir; bu hedef Burp Suite veya OWASP ZAP ile test edilir. Web betikleriyle bulunan dinamik yollar SQLmap’e yönlendirilir. Tespit edilen eski servis sürümleri ve XML <span class="pron">(İks-em-el)</span> tarama çıktısı ise db_import <span class="pron">(di-bi import)</span> komutuyla doğrudan Metasploit veritabanına aktarılabilir. Sonraki tüm testler bu keşif haritası üzerine kurulur.</p>
         </div>
+        <a class="static-next-card" href="#slayt-04">
+          <div>
+            <div class="next-label">Sıradaki Slayt</div>
+            <div class="next-title">04. Cihaz Keşfi ve 6 Resmi Port Durumu</div>
+          </div>
+          <span class="static-arrow">→</span>
+        </a>
+        <div class="static-slide-foot">
+          <a class="static-nav-btn" href="#slayt-02">← Slayt 02</a>
+          <a class="static-nav-btn" href="#top-index">↑ Slaytlar</a>
+        </div>
       </section>
       <section class="static-slide" id="slayt-04">
-        <div class="slide-meta-row">
-          <span>SLAYT 04 / 13 · KRİTER 2 · TEMEL ÖZELLİKLER (1/5)</span>
-          <span class="dur-badge">[~1 dk 00 sn]</span>
+        <div class="static-slide-top">
+          <span class="static-pos-badge">SLAYT 04 / 13</span>
+          <span class="static-sec-text">KRİTER 2 · TEMEL ÖZELLİKLER (1/5)</span>
+          <span class="dur-badge">[~1 dk 00 sn] · 112 klm</span>
         </div>
         <h2 class="slide-heading">Cihaz Keşfi ve 6 Resmi Port Durumu</h2>
         <div class="anchor-strip"><span class="anchor-chip">-sn</span><span class="anchor-chip">-Pn</span><span class="anchor-chip">open</span><span class="anchor-chip">closed</span><span class="anchor-chip">filtered</span><span class="anchor-chip">unfiltered</span></div>
-        <div class="cue-box"><strong>Sahne / Etkileşim İpucu</strong><span>Sağ üstteki 3D güvenlik duvarı animasyonunda yeşil (open) geçişi, sarı (filtered) bloklamayı ve kırmızı (closed) RST dönüşünü göster.</span></div>
+        <div class="cue-box"><strong>Sahne İpucu</strong><span>Sağ üstteki 3D güvenlik duvarı animasyonunda yeşil (open) geçişi, sarı (filtered) bloklamayı ve kırmızı (closed) RST dönüşünü göster.</span></div>
         <div class="speech-body">
           <p>Nmap taramaya önce cihaz keşfiyle, yani Host Discovery <span class="pron">(Host Diskavıri)</span> ile başlar. Port taraması yapmadan yalnızca ağdaki canlı IP <span class="pron">(Ay-pi)</span> adreslerini listelemek için -sn <span class="pron">(eksi es-en)</span> kullanılır; yerel ağda ARP <span class="pron">(A-re-pe)</span> istekleriyle, uzak ağda ise ICMP <span class="pron">(Ay-si-em-pi)</span> ve temel TCP <span class="pron">(Ti-si-pi)</span> yoklamalarıyla canlılık ölçülür. Güvenlik duvarı ping isteklerini engelliyorsa -Pn <span class="pron">(eksi pi-en)</span> ile keşif atlanıp doğrudan port taramasına geçilir. Varsayılan olarak en yaygın 1000 TCP portu taranır; tüm 65.535 port için -p- <span class="pron">(eksi pe-tire)</span> kullanılır.</p>
           <p class="is-transition">Sonuçlar altı resmi port durumuna ayrılır. Open <span class="pron">(Opın)</span>, aktif bir uygulamanın bağlantı beklediğini gösterir. Closed <span class="pron">(Klozd)</span>, porta ulaşıldığını ama arkada dinleyen servis olmadığını belirtir. Filtered <span class="pron">(Filtırd)</span>, güvenlik duvarının paketleri engellediğini söyler. Ayrıca unfiltered <span class="pron">(anfiltırd)</span> -sA <span class="pron">(eksi es-a)</span> duvar kuralı haritalamasında, open|filtered <span class="pron">(opın veya filtırd)</span> UDP <span class="pron">(Yu-di-pi)</span> gibi yanıtsız taramalarda, closed|filtered <span class="pron">(klozd veya filtırd)</span> ise yalnızca Idle Scan <span class="pron">(Aydıl Sken)</span> sırasında görülür.</p>
         </div>
+        <a class="static-next-card" href="#slayt-05">
+          <div>
+            <div class="next-label">Sıradaki Slayt</div>
+            <div class="next-title">05. Port Tarama Türleri: -sS, -sT ve -sU</div>
+          </div>
+          <span class="static-arrow">→</span>
+        </a>
+        <div class="static-slide-foot">
+          <a class="static-nav-btn" href="#slayt-03">← Slayt 03</a>
+          <a class="static-nav-btn" href="#top-index">↑ Slaytlar</a>
+        </div>
       </section>
       <section class="static-slide" id="slayt-05">
-        <div class="slide-meta-row">
-          <span>SLAYT 05 / 13 · KRİTER 2 · TEMEL ÖZELLİKLER (2/5)</span>
-          <span class="dur-badge">[~1 dk 10 sn]</span>
+        <div class="static-slide-top">
+          <span class="static-pos-badge">SLAYT 05 / 13</span>
+          <span class="static-sec-text">KRİTER 2 · TEMEL ÖZELLİKLER (2/5)</span>
+          <span class="dur-badge">[~1 dk 10 sn] · 108 klm</span>
         </div>
         <h2 class="slide-heading">Port Tarama Türleri: -sS, -sT ve -sU</h2>
         <div class="anchor-strip"><span class="anchor-chip">-sS (SYN)</span><span class="anchor-chip">-sT (Connect)</span><span class="anchor-chip">-sU (UDP)</span><span class="anchor-chip">Root Yetkisi</span></div>
-        <div class="cue-box"><strong>Sahne / Etkileşim İpucu</strong><span>Bilgisayarda sol panelden &quot;-sS&quot;, &quot;-sT&quot; ve &quot;-sU&quot; düğmelerine tıklayıp 3D sunucu kabinleri arasındaki parabolik paket akışını göster.</span></div>
+        <div class="cue-box"><strong>Sahne İpucu</strong><span>Bilgisayarda sol panelden &quot;-sS&quot;, &quot;-sT&quot; ve &quot;-sU&quot; düğmelerine tıklayıp 3D sunucu kabinleri arasındaki parabolik paket akışını göster.</span></div>
         <div class="speech-body">
           <p>Nmap’te en çok kullanılan üç port tarama tekniği TCP SYN <span class="pron">(Ti-si-pi Sin)</span>, TCP Connect <span class="pron">(Ti-si-pi Konekt)</span> ve UDP <span class="pron">(Yu-di-pi)</span> taramasıdır.</p>
           <p>Varsayılan yöntem olan -sS <span class="pron">(eksi es-es)</span> yarım açık taramadır. Nmap bir SYN <span class="pron">(Sin)</span> paketi gönderir; hedeften SYN-ACK <span class="pron">(Sin-Ek)</span> gelirse üçlü el sıkışmanın son adımı olan ACK <span class="pron">(Ek)</span> paketini göndermeden RST <span class="pron">(Ri-set)</span> ile bağlantıyı kapatır. Bu yüzden hızlıdır ve uygulama katmanı loglarına daha az yansır, ancak ham paket ürettiği için yönetici yetkisi gerektirir.</p>
           <p class="is-transition">Yönetici yetkisi yoksa Nmap otomatik olarak -sT <span class="pron">(eksi es-ti)</span>, yani TCP Connect’e geçer; işletim sisteminin normal bağlantı çağrısıyla tam el sıkışma kurduğu için hedef kayıtlarda kolayca görünür. -sU <span class="pron">(eksi es-yu)</span> ise DNS <span class="pron">(Di-en-es)</span>, SNMP <span class="pron">(Es-en-em-pi)</span> ve DHCP <span class="pron">(Di-eyç-si-pi)</span> gibi UDP servislerini yoklar; bağlantısız yapı ve ICMP <span class="pron">(Ay-si-em-pi)</span> hız sınırları nedeniyle TCP’den yavaştır.</p>
         </div>
+        <a class="static-next-card" href="#slayt-06">
+          <div>
+            <div class="next-label">Sıradaki Slayt</div>
+            <div class="next-title">06. Derin Keşif: -sV, -O ve Agresif Tarama (-A)</div>
+          </div>
+          <span class="static-arrow">→</span>
+        </a>
+        <div class="static-slide-foot">
+          <a class="static-nav-btn" href="#slayt-04">← Slayt 04</a>
+          <a class="static-nav-btn" href="#top-index">↑ Slaytlar</a>
+        </div>
       </section>
       <section class="static-slide" id="slayt-06">
-        <div class="slide-meta-row">
-          <span>SLAYT 06 / 13 · KRİTER 2 · TEMEL ÖZELLİKLER (3/5)</span>
-          <span class="dur-badge">[~1 dk 00 sn]</span>
+        <div class="static-slide-top">
+          <span class="static-pos-badge">SLAYT 06 / 13</span>
+          <span class="static-sec-text">KRİTER 2 · TEMEL ÖZELLİKLER (3/5)</span>
+          <span class="dur-badge">[~1 dk 00 sn] · 129 klm</span>
         </div>
         <h2 class="slide-heading">Derin Keşif: -sV, -O ve Agresif Tarama (-A)</h2>
         <div class="anchor-strip"><span class="anchor-chip">-sV Sürüm</span><span class="anchor-chip">-O İşletim Sistemi</span><span class="anchor-chip">-A = 4 Katman</span><span class="anchor-chip">-T0..-T5</span></div>
-        <div class="cue-box"><strong>Sahne / Etkileşim İpucu</strong><span>Sağ üstteki &quot;3D Katmanları Aç&quot; düğmesine tıklayıp -A parametresinin 4 izometrik katmanını havada açarak gösterebilirsin.</span></div>
+        <div class="cue-box"><strong>Sahne İpucu</strong><span>Sağ üstteki &quot;3D Katmanları Aç&quot; düğmesine tıklayıp -A parametresinin 4 izometrik katmanını havada açarak gösterebilirsin.</span></div>
         <div class="speech-body">
           <p>Bir portun açık olduğunu görmek tek başına yetmez; çünkü 80 numaralı portta güncel bir sunucu da çalışıyor olabilir, yıllardır yama almamış eski bir sürüm de. -sV <span class="pron">(eksi es-vi)</span> parametresi, açık portlara özel protokol yoklamaları gönderip dönen imzaları Nmap’in binlerce servis kaydı içeren veritabanıyla eşleştirerek yazılım adını ve sürümünü tespit eder.</p>
           <p class="is-transition">-O <span class="pron">(eksi büyük O)</span> parametresi ise TCP/IP <span class="pron">(Ti-si-pi / Ay-pi)</span> yığınındaki TTL <span class="pron">(Ti-ti-el)</span> ve pencere boyutu gibi parmak izleriyle hedef işletim sistemini tahmin eder; en yüksek doğruluk için hedefte en az bir açık ve bir kapalı port bulunması gerekir. Sağdaki katmanlarda yer alan -A <span class="pron">(eksi büyük A)</span>, yani agresif tarama, tek bayrakla bu ikisine varsayılan betikleri ve ağ yolu izlemeyi ekler. Alt taraftaki T0–T5 şablonlarıyla hız ayarlanır; T0 ve T1 çok yavaş, T3 varsayılan, T4 ise dengeli hızlı seçenektir. Agresif tarama yüksek iz bıraktığı için yalnızca izinli denetimlerde tercih edilir.</p>
         </div>
+        <a class="static-next-card" href="#slayt-07">
+          <div>
+            <div class="next-label">Sıradaki Slayt</div>
+            <div class="next-title">07. NSE: Nmap Scripting Engine</div>
+          </div>
+          <span class="static-arrow">→</span>
+        </a>
+        <div class="static-slide-foot">
+          <a class="static-nav-btn" href="#slayt-05">← Slayt 05</a>
+          <a class="static-nav-btn" href="#top-index">↑ Slaytlar</a>
+        </div>
       </section>
       <section class="static-slide" id="slayt-07">
-        <div class="slide-meta-row">
-          <span>SLAYT 07 / 13 · KRİTER 2 · TEMEL ÖZELLİKLER (4/5)</span>
-          <span class="dur-badge">[~0 dk 55 sn]</span>
+        <div class="static-slide-top">
+          <span class="static-pos-badge">SLAYT 07 / 13</span>
+          <span class="static-sec-text">KRİTER 2 · TEMEL ÖZELLİKLER (4/5)</span>
+          <span class="dur-badge">[~0 dk 55 sn] · 95 klm</span>
         </div>
         <h2 class="slide-heading">NSE: Nmap Scripting Engine</h2>
         <div class="anchor-strip"><span class="anchor-chip">Lua</span><span class="anchor-chip">600+ Betik</span><span class="anchor-chip">15 Kategori</span><span class="anchor-chip">-sC</span><span class="anchor-chip">--script</span></div>
-        <div class="cue-box"><strong>Sahne / Etkileşim İpucu</strong><span>Soldaki 3D Lua çekirdeği etrafında dönen 3 yörünge (yeşil safe, sarı vuln, kırmızı intrusive) risk düzeylerini görsel olarak destekler.</span></div>
+        <div class="cue-box"><strong>Sahne İpucu</strong><span>Soldaki 3D Lua çekirdeği etrafında dönen 3 yörünge (yeşil safe, sarı vuln, kırmızı intrusive) risk düzeylerini görsel olarak destekler.</span></div>
         <div class="speech-body">
           <p>Nmap’i sıradan bir port tarayıcıdan ayıran en güçlü bileşen NSE <span class="pron">(En-es-i)</span>, yani Nmap Scripting Engine’dir. Lua <span class="pron">(Lu-a)</span> diliyle yazılmış 600’den fazla hazır betikle gelir ve resmi belgelerde 15 kategori altında toplanır.</p>
           <p class="is-transition">Bu kategoriler üç risk katmanında sınıflandırılabilir: İç katmandaki default <span class="pron">(difolt)</span>, safe <span class="pron">(seyf)</span> ve discovery <span class="pron">(diskavıri)</span> servisi yormadan bilgi toplar; -sC <span class="pron">(eksi es-si)</span> doğrudan default grubunu çalıştırır. Orta katmanda bilinen CVE <span class="pron">(Si-vi-i)</span> açıklarını yoklayan vuln <span class="pron">(valn)</span> ve kimlik doğrulama zayıflıklarını kontrol eden auth <span class="pron">(ot)</span> yer alır. Dıştaki intrusive <span class="pron">(intrusiv)</span>, brute <span class="pron">(brut)</span>, exploit <span class="pron">(eksployt)</span> ve dos <span class="pron">(dos)</span> kategorileri ise kesinti riski nedeniyle yalnızca yazılı izinli laboratuvarlarda kullanılır. Ayrıca mantıksal ifadelerle örneğin safe ve discovery kategorileri birleştirilebilir.</p>
         </div>
+        <a class="static-next-card" href="#slayt-08">
+          <div>
+            <div class="next-label">Sıradaki Slayt</div>
+            <div class="next-title">08. Zenmap Grafik Arayüzü ve Çıktı Formatları</div>
+          </div>
+          <span class="static-arrow">→</span>
+        </a>
+        <div class="static-slide-foot">
+          <a class="static-nav-btn" href="#slayt-06">← Slayt 06</a>
+          <a class="static-nav-btn" href="#top-index">↑ Slaytlar</a>
+        </div>
       </section>
       <section class="static-slide" id="slayt-08">
-        <div class="slide-meta-row">
-          <span>SLAYT 08 / 13 · KRİTER 2 &amp; 5 · ZENMAP &amp; ÇIKTILAR</span>
-          <span class="dur-badge">[~0 dk 55 sn]</span>
+        <div class="static-slide-top">
+          <span class="static-pos-badge">SLAYT 08 / 13</span>
+          <span class="static-sec-text">KRİTER 2 &amp; 5 · ZENMAP &amp; ÇIKTILAR</span>
+          <span class="dur-badge">[~0 dk 55 sn] · 107 klm</span>
         </div>
         <h2 class="slide-heading">Zenmap Grafik Arayüzü ve Çıktı Formatları</h2>
         <div class="anchor-strip"><span class="anchor-chip">Zenmap GUI</span><span class="anchor-chip">-oN</span><span class="anchor-chip">-oX (XML)</span><span class="anchor-chip">-oG</span><span class="anchor-chip">-oA</span><span class="anchor-chip">Ncat · Ndiff · Nping</span></div>
-        <div class="cue-box"><strong>Sahne / Etkileşim İpucu</strong><span>Soldaki 3D Zenmap topolojisini fareyle hafifçe döndürüp farklı bir 3D sunucu prizmasına tıklayabilirsin.</span></div>
+        <div class="cue-box"><strong>Sahne İpucu</strong><span>Soldaki 3D Zenmap topolojisini fareyle hafifçe döndürüp farklı bir 3D sunucu prizmasına tıklayabilirsin.</span></div>
         <div class="speech-body">
           <p>Nmap komut satırı odaklıdır ancak görsel analiz ve sunum için resmi grafik arayüzü Zenmap <span class="pron">(Zen-mep)</span> vardır. Hazır tarama profilleri sunar, farklı günlerin sonuçlarını kıyaslar ve etkileşimli ağ topolojisi çıkarır; bir düğüme tıklandığında o cihazın açık veya filtreli port özeti doğrudan görünür.</p>
           <p class="is-transition">Raporlama tarafında üç temel çıktı formatı bulunur: okunabilir normal metin için -oN <span class="pron">(eksi o-en)</span>, tek satırlık komut satırı araması için -oG <span class="pron">(eksi o-ci)</span> ve araç entegrasyonu için kritik olan XML <span class="pron">(İks-em-el)</span> formatı -oX <span class="pron">(eksi o-iks)</span>. XML çıktısı doğrudan HTML raporlarına dönüştürülebilir veya Metasploit’e aktarılabilir. -oA <span class="pron">(eksi o-a)</span> ile bu üç format tek seferde kaydedilir. Kurulumla gelen Ncat <span class="pron">(En-ket)</span> veri aktarımı, Ndiff <span class="pron">(En-dif)</span> farklı günlerdeki iki XML taramasının fark analizi, Nping <span class="pron">(En-ping)</span> ise özel paket üretimi için kullanılır.</p>
         </div>
+        <a class="static-next-card" href="#slayt-09">
+          <div>
+            <div class="next-label">Sıradaki Slayt</div>
+            <div class="next-title">09. Nmap’in Başlıca Kullanım Alanları</div>
+          </div>
+          <span class="static-arrow">→</span>
+        </a>
+        <div class="static-slide-foot">
+          <a class="static-nav-btn" href="#slayt-07">← Slayt 07</a>
+          <a class="static-nav-btn" href="#top-index">↑ Slaytlar</a>
+        </div>
       </section>
       <section class="static-slide" id="slayt-09">
-        <div class="slide-meta-row">
-          <span>SLAYT 09 / 13 · KRİTER 3 · KULLANIM ALANLARI</span>
-          <span class="dur-badge">[~0 dk 50 sn]</span>
+        <div class="static-slide-top">
+          <span class="static-pos-badge">SLAYT 09 / 13</span>
+          <span class="static-sec-text">KRİTER 3 · KULLANIM ALANLARI</span>
+          <span class="dur-badge">[~0 dk 50 sn] · 71 klm</span>
         </div>
         <h2 class="slide-heading">Nmap’in Başlıca Kullanım Alanları</h2>
         <div class="anchor-strip"><span class="anchor-chip">Web &amp; Pentest</span><span class="anchor-chip">Güvenlik Denetimi</span><span class="anchor-chip">Envanter</span><span class="anchor-chip">Sistem Yönetimi</span><span class="anchor-chip">Firewall/IDS</span></div>
@@ -674,11 +867,23 @@
           <p>Nmap yalnızca sızma testinde değil, hem savunma hem saldırı simülasyonu tarafında beş temel sahada kullanılır.</p>
           <p class="is-transition">Web güvenliği ve sızma testlerinde saldırı yüzeyini, standart dışı HTTP <span class="pron">(Eyç-ti-ti-pi)</span> portlarını ve zayıf TLS <span class="pron">(Ti-el-es)</span> yapılandırmalarını çıkarır. Kurumsal güvenlik denetimlerinde düzenli taramalar Ndiff ile karşılaştırılarak ağda habersiz açılmış yeni servisler yakalanır. Günlük BT tarafında ise güncel ağ envanteri tutma, bakım sonrası servis erişilebilirliğini doğrulama ve -sA <span class="pron">(eksi es-a)</span> gibi taramalarla güvenlik duvarı ya da IDS <span class="pron">(Ay-di-es)</span> kurallarını sınama amacıyla kullanılır.</p>
         </div>
+        <a class="static-next-card" href="#slayt-10">
+          <div>
+            <div class="next-label">Sıradaki Slayt</div>
+            <div class="next-title">10. Somut Kullanım Örnekleri: Temel Komutlar</div>
+          </div>
+          <span class="static-arrow">→</span>
+        </a>
+        <div class="static-slide-foot">
+          <a class="static-nav-btn" href="#slayt-08">← Slayt 08</a>
+          <a class="static-nav-btn" href="#top-index">↑ Slaytlar</a>
+        </div>
       </section>
       <section class="static-slide" id="slayt-10">
-        <div class="slide-meta-row">
-          <span>SLAYT 10 / 13 · KRİTER 4 · SOMUT ÖRNEKLER (1/2)</span>
-          <span class="dur-badge">[~0 dk 55 sn]</span>
+        <div class="static-slide-top">
+          <span class="static-pos-badge">SLAYT 10 / 13</span>
+          <span class="static-sec-text">KRİTER 4 · SOMUT ÖRNEKLER (1/2)</span>
+          <span class="dur-badge">[~0 dk 55 sn] · 81 klm</span>
         </div>
         <h2 class="slide-heading">Somut Kullanım Örnekleri: Temel Komutlar</h2>
         <div class="anchor-strip"><span class="anchor-chip">-sn 192.168.1.0/24</span><span class="anchor-chip">-sS -sV -p 22,80,443</span><span class="anchor-chip">-A -T4 -oA rapor</span></div>
@@ -688,46 +893,93 @@
           <p>İkinci komutta hedef daraltılıp sudo <span class="pron">(su-do)</span> nmap -sS -sV -p 22,80,443 <span class="pron">(eksi es-es, eksi es-vi, eksi pe)</span> ile yalnızca SSH <span class="pron">(Es-es-eyç)</span> ve web portları hızlıca taranarak servis sürümleri alınır. Burada sudo kullanılmasının sebebi -sS taramasının ham paket yetkisi gerektirmesidir.</p>
           <p class="is-transition">Üçüncü komutta ise -A <span class="pron">(eksi büyük A)</span> ile kapsamlı keşif yapılıp -T4 <span class="pron">(eksi ti-dört)</span> ile dengeli bir hız belirlenir ve -oA <span class="pron">(eksi o-a)</span> rapor parametresiyle sonuç normal, XML ve grepable olmak üzere üç formatta aynı anda kaydedilir.</p>
         </div>
+        <a class="static-next-card" href="#slayt-11">
+          <div>
+            <div class="next-label">Sıradaki Slayt</div>
+            <div class="next-title">11. Web Güvenliği &amp; Sızma Testi NSE Örnekleri</div>
+          </div>
+          <span class="static-arrow">→</span>
+        </a>
+        <div class="static-slide-foot">
+          <a class="static-nav-btn" href="#slayt-09">← Slayt 09</a>
+          <a class="static-nav-btn" href="#top-index">↑ Slaytlar</a>
+        </div>
       </section>
       <section class="static-slide" id="slayt-11">
-        <div class="slide-meta-row">
-          <span>SLAYT 11 / 13 · KRİTER 4 · WEB GÜVENLİĞİ (2/2)</span>
-          <span class="dur-badge">[~1 dk 00 sn]</span>
+        <div class="static-slide-top">
+          <span class="static-pos-badge">SLAYT 11 / 13</span>
+          <span class="static-sec-text">KRİTER 4 · WEB GÜVENLİĞİ (2/2)</span>
+          <span class="dur-badge">[~1 dk 00 sn] · 111 klm</span>
         </div>
         <h2 class="slide-heading">Web Güvenliği &amp; Sızma Testi NSE Örnekleri</h2>
         <div class="anchor-strip"><span class="anchor-chip">http-title</span><span class="anchor-chip">http-headers</span><span class="anchor-chip">http-methods</span><span class="anchor-chip">http-enum</span><span class="anchor-chip">ssl-enum-ciphers</span></div>
-        <div class="cue-box"><strong>Sahne / Etkileşim İpucu</strong><span>Tablodaki satırların üzerine fareyle gelindiğinde sağ üstteki 3D Web/TLS yığınında ilgili katman öne kayar.</span></div>
+        <div class="cue-box"><strong>Sahne İpucu</strong><span>Tablodaki satırların üzerine fareyle gelindiğinde sağ üstteki 3D Web/TLS yığınında ilgili katman öne kayar.</span></div>
         <div class="speech-body">
           <p>Web güvenliği testlerinde üstteki tek Nmap komutuyla yerel laboratuvar web sunucumuzun 80 ve 443 portlarında beş kritik ön kontrol birlikte çalıştırılabilir.</p>
           <p>http-title <span class="pron">(eyç-ti-ti-pi taytıl)</span> tarayıcı açmadan sayfa başlığını getirir; hedefin yönetim paneli mi yoksa varsayılan sayfa mı olduğu hemen anlaşılır. http-headers <span class="pron">(hedırs)</span> sunucu sürüm sızıntısını ve eksik CSP <span class="pron">(Si-es-pi)</span> veya HSTS <span class="pron">(Eyç-es-ti-es)</span> güvenlik başlıklarını gösterir. http-methods <span class="pron">(metods)</span> ise OPTIONS <span class="pron">(Opşıns)</span> isteği göndererek sunucuda PUT <span class="pron">(Put)</span> veya DELETE <span class="pron">(Dilit)</span> gibi riskli dosya değiştirme metotlarının açık olup olmadığını yoklar.</p>
           <p class="is-transition">http-enum <span class="pron">(inam)</span> bilinen yönetim paneli ve dizinleri tarayarak Burp Suite ve ZAP için somut yollar çıkarır. ssl-enum-ciphers <span class="pron">(es-es-el inam sayfırs)</span> ise HTTPS <span class="pron">(Eyç-ti-ti-pi-es)</span> şifrelemesini A’dan F’ye puanlayarak zayıf TLS sürümlerini yakalar. Son iki betik intrusive kategorisinde yer aldığı için çok sayıda istek üretir ve mutlaka izinli hedeflerde çalıştırılmalıdır.</p>
         </div>
+        <a class="static-next-card" href="#slayt-12">
+          <div>
+            <div class="next-label">Sıradaki Slayt</div>
+            <div class="next-title">12. Uygulamalı Çıktı Analizi: scanme.nmap.org</div>
+          </div>
+          <span class="static-arrow">→</span>
+        </a>
+        <div class="static-slide-foot">
+          <a class="static-nav-btn" href="#slayt-10">← Slayt 10</a>
+          <a class="static-nav-btn" href="#top-index">↑ Slaytlar</a>
+        </div>
       </section>
       <section class="static-slide" id="slayt-12">
-        <div class="slide-meta-row">
-          <span>SLAYT 12 / 13 · KRİTER 5 · ÇIKTI ANALİZİ</span>
-          <span class="dur-badge">[~1 dk 05 sn]</span>
+        <div class="static-slide-top">
+          <span class="static-pos-badge">SLAYT 12 / 13</span>
+          <span class="static-sec-text">KRİTER 5 · ÇIKTI ANALİZİ</span>
+          <span class="dur-badge">[~1 dk 05 sn] · 106 klm</span>
         </div>
         <h2 class="slide-heading">Uygulamalı Çıktı Analizi: scanme.nmap.org</h2>
         <div class="anchor-strip"><span class="anchor-chip">45.33.32.156</span><span class="anchor-chip">996 closed</span><span class="anchor-chip">22/ssh · 80/http</span><span class="anchor-chip">http-title</span></div>
-        <div class="cue-box"><strong>Sahne / Etkileşim İpucu</strong><span>Bilgisayarda sırasıyla 1, 2, 3, 4 tuşlarına bas: hem terminal satırları hem de sağ üstteki 3D port radarı eşzamanlı parlar.</span></div>
+        <div class="cue-box"><strong>Sahne İpucu</strong><span>Bilgisayarda sırasıyla 1, 2, 3, 4 tuşlarına bas: hem terminal satırları hem de sağ üstteki 3D port radarı eşzamanlı parlar.</span></div>
         <div class="speech-body">
           <p>Bu çıktı, Nmap projesinin yasal deneme sunucusu scanme.nmap.org <span class="pron">(sken-mi nokta en-mep nokta org)</span> üzerinde yetkisiz kullanıcıyla da çalışan -sT <span class="pron">(eksi es-ti)</span>, sürüm için -sV <span class="pron">(eksi es-vi)</span> ve varsayılan betikler için -sC <span class="pron">(eksi es-si)</span> kullanılarak alınmıştır.</p>
           <p>Birinci adımda alan adı 45.33.32.156 IP’sine çözülür ve hedefin 45 milisaniye gecikmeyle ayakta olduğu doğrulanır. İkinci adımda varsayılan en yaygın bin TCP porttan 996’sının kapalı olduğu özetlenir.</p>
           <p class="is-transition">Üçüncü adımda geriye kalan dört açık servis listelenir: 22’de OpenSSH <span class="pron">(Opın-es-es-eyç)</span>, 80’de Apache <span class="pron">(Apaçi)</span> 2.4.7, 9929’da Nping yankı testi servisi ve 31337’de tcpwrapped <span class="pron">(ti-si-pi rept)</span>. Tcpwrapped ifadesi, TCP bağlantısı kurulduktan sonra veri alışverişi başlamadan sunucunun bağlantıyı kapattığını gösterir. Dördüncü adımda ise NSE betiği sayesinde sunucu başlığı ve sayfanın Go ahead and ScanMe <span class="pron">(Go ehed end Sken-Mi)</span> başlığı terminalden çıkmadan okunur.</p>
         </div>
+        <a class="static-next-card" href="#slayt-13">
+          <div>
+            <div class="next-label">Sıradaki Slayt</div>
+            <div class="next-title">13. Etik, Yasal Sınırlar ve Özet</div>
+          </div>
+          <span class="static-arrow">→</span>
+        </a>
+        <div class="static-slide-foot">
+          <a class="static-nav-btn" href="#slayt-11">← Slayt 11</a>
+          <a class="static-nav-btn" href="#top-index">↑ Slaytlar</a>
+        </div>
       </section>
       <section class="static-slide" id="slayt-13">
-        <div class="slide-meta-row">
-          <span>SLAYT 13 / 13 · ETİK ÇERÇEVE &amp; KAPANIŞ</span>
-          <span class="dur-badge">[~0 dk 45 sn]</span>
+        <div class="static-slide-top">
+          <span class="static-pos-badge">SLAYT 13 / 13</span>
+          <span class="static-sec-text">ETİK ÇERÇEVE &amp; KAPANIŞ</span>
+          <span class="dur-badge">[~0 dk 45 sn] · 81 klm</span>
         </div>
         <h2 class="slide-heading">Etik, Yasal Sınırlar ve Özet</h2>
         <div class="anchor-strip"><span class="anchor-chip">Yazılı İzin</span><span class="anchor-chip">ISS Kuralları</span><span class="anchor-chip">scanme.nmap.org Sınırı</span><span class="anchor-chip">Teşekkür</span></div>
-        <div class="cue-box"><strong>Sahne / Etkileşim İpucu</strong><span>Son cümlede tempoyu hafifçe düşürerek sunumu sakin bir şekilde tamamla.</span></div>
+        <div class="cue-box"><strong>Sahne İpucu</strong><span>Son cümlede tempoyu hafifçe düşürerek sunumu sakin bir şekilde tamamla.</span></div>
         <div class="speech-body">
           <p>Nmap yasal ve savunma odaklı bir araçtır; ancak başkasına ait sistemleri izinsiz taramak hukuki sorumluluk doğurur ve internet servis sağlayıcı kurallarına aykırıdır. Pratik yaparken yalnızca kendi yerel laboratuvar ağımızı, yazılı onay aldığımız hedefleri veya günde birkaç standart taramayla sınırlı kalmak şartıyla scanme.nmap.org sunucusunu kullanmalıyız; istismar, brute-force <span class="pron">(brut-fors)</span> veya DoS <span class="pron">(Dos)</span> denemesi kesinlikle yasaktır.</p>
           <p class="is-transition">Özetle Nmap sızma testinin ilk halkasıdır; hızlı keşiften derin web analizine kadar esner ve Zenmap ile XML çıktıları sayesinde tüm güvenlik araçlarına sağlam bir temel kurar. Dinlediğiniz için teşekkür ederim.</p>
+        </div>
+        <div class="static-next-card is-end">
+          <div>
+            <div class="next-label">Durum</div>
+            <div class="next-title">Sunum Sonu (13 / 13)</div>
+          </div>
+          <a class="static-top-link" href="#top-index">↑ Başa Dön</a>
+        </div>
+        <div class="static-slide-foot">
+          <a class="static-nav-btn" href="#slayt-12">← Slayt 12</a>
+          <a class="static-nav-btn" href="#top-index">↑ Slaytlar</a>
         </div>
       </section>
   </main>
@@ -1279,7 +1531,7 @@
       let mode = '12dk';
       let showPron = 'on';
       let idx = 0;
-      let fontSize = 20;
+      let fontSize = 16;
       let theme = 'dark';
       let timerSec = 0;
       let timerId = null;
@@ -1346,7 +1598,7 @@
           const savedSlide = Number(window.localStorage.getItem('nmap_speaker_slide'));
           if (!Number.isNaN(savedSlide) && savedSlide >= 0 && savedSlide < currentSlides().length) idx = savedSlide;
           const savedFont = Number(window.localStorage.getItem('nmap_speaker_font'));
-          if (!Number.isNaN(savedFont) && savedFont >= 16 && savedFont <= 28) fontSize = savedFont;
+          if (!Number.isNaN(savedFont) && savedFont >= 13 && savedFont <= 24) fontSize = savedFont;
           const savedTheme = window.localStorage.getItem('nmap_speaker_theme');
           if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
         } catch (err) { /* yoksay */ }
@@ -1581,14 +1833,14 @@
       elWakeLockBtn.addEventListener('click', toggleWakeLock);
 
       elFontDec.addEventListener('click', function () {
-        fontSize = Math.max(16, fontSize - 2);
+        fontSize = Math.max(13, fontSize - 1);
         applyFont();
         savePrefs();
         showToast('Yazı boyutu: ' + fontSize + 'px');
       });
 
       elFontInc.addEventListener('click', function () {
-        fontSize = Math.min(28, fontSize + 2);
+        fontSize = Math.min(24, fontSize + 1);
         applyFont();
         savePrefs();
         showToast('Yazı boyutu: ' + fontSize + 'px');
