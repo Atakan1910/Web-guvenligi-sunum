@@ -1,0 +1,2525 @@
+/* ==========================================================================
+   NMAP SUNUMU — ANA STİL MİMARİSİ
+   16:9 Ölçeklenebilir Editoryal Slayt Motoru + 3D Katmanlar + Presenter UI
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-viewport);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   UYGULAMA KABUĞU (SAHNE + KONUŞMACI PANELİ + ALT KONTROL ÇUBUĞU)
+   ========================================================================== */
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background: radial-gradient(circle at 50% 35%, #2B1F18 0%, #17100C 100%);
+}
+
+.workspace {
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.stage-area {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  perspective: 2200px;
+}
+
+/* Arka plan 3D mimari perspektif atmosferi */
+.stage-area::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background-image:
+    linear-gradient(rgba(217, 155, 82, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217, 155, 82, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(900px) rotateX(58deg) translateY(18%) translateZ(-120px);
+  transform-origin: center bottom;
+  pointer-events: none;
+}
+
+.deck-viewport {
+  width: var(--slide-w);
+  height: var(--slide-h);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform:
+    translate(-50%, -50%)
+    scale(var(--stage-scale))
+    rotateX(var(--cam-rx))
+    rotateY(var(--cam-ry));
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  box-shadow: var(--shadow-stage);
+  border-radius: 10px;
+  overflow: hidden;
+  perspective: 1800px;
+  background: var(--bg-canvas);
+  transition: transform 260ms var(--ease-out);
+}
+
+/* ==========================================================================
+   SLAYT TEMEL ÇERÇEVESİ & SİNEMATİK 3D KAMERA GEÇİŞİ
+   ========================================================================== */
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(rgba(62, 42, 31, 0.055) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(252, 249, 244, 0.35) 0%, rgba(232, 221, 208, 0.25) 100%);
+  background-size: 24px 24px, 100% 100%;
+  color: var(--text-primary);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transform-origin: center center -140px;
+  transform: translate3d(135px, 0, -190px) rotateY(-13deg) rotateX(2.2deg) scale(0.965);
+  transition:
+    opacity var(--dur-med) var(--ease-3d),
+    transform var(--dur-med) var(--ease-3d),
+    visibility var(--dur-med);
+  display: flex;
+  flex-direction: column;
+  padding: 32px 54px 32px;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.slide.is-prev {
+  transform: translate3d(-135px, 0, -190px) rotateY(13deg) rotateX(2.2deg) scale(0.965);
+}
+
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1);
+  z-index: 2;
+}
+
+/* Kademeli 3D Z-Derinlik Giriş Koreografisi (Staggered 3D Entrance) */
+.slide .slide-head,
+.slide .cover-grid > div:first-child {
+  opacity: 0;
+  transform: translate3d(0, 14px, -45px) rotateX(5deg);
+  transition:
+    opacity 460ms var(--ease-3d) 70ms,
+    transform 520ms var(--ease-3d) 70ms;
+}
+
+.slide .slide-body,
+.slide .cover-stage-3d {
+  opacity: 0;
+  transform: translate3d(0, 22px, -75px) rotateX(6deg);
+  transition:
+    opacity 500ms var(--ease-3d) 145ms,
+    transform 580ms var(--ease-3d) 145ms;
+}
+
+.slide.is-active .slide-head,
+.slide.is-active .cover-grid > div:first-child,
+.slide.is-active .slide-body,
+.slide.is-active .cover-stage-3d {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotateX(0deg);
+}
+
+/* Koyu Espresso Durak Slaytları (Slayt 01 & Slayt 12) */
+.slide--dark {
+  background-color: var(--dark-canvas);
+  background-image:
+    radial-gradient(rgba(217, 155, 82, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 82% 28%, rgba(47, 93, 80, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 18% 84%, rgba(156, 92, 52, 0.16) 0%, transparent 45%);
+  background-size: 26px 26px, 100% 100%, 100% 100%;
+  color: var(--dark-text);
+}
+
+/* ==========================================================================
+   ÜST EDİTORYAL İNDEKS VE İLERLEME ÇİZGİSİ
+   ========================================================================== */
+
+.slide-progress-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-tech));
+  transition: width 320ms var(--ease-out);
+  z-index: 4;
+}
+
+.slide--dark .slide-progress-line {
+  background: linear-gradient(90deg, var(--term-prompt), var(--accent-tech-light));
+}
+
+.slide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.slide--dark .slide-top {
+  border-bottom-color: var(--dark-border);
+  color: var(--dark-text-muted);
+}
+
+.slide-top-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.slide-index-badge {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-primary);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.slide--dark .slide-index-badge {
+  color: var(--term-prompt);
+}
+
+.slide-top-sep {
+  width: 18px;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.slide--dark .slide-top-sep {
+  background: var(--dark-border-strong);
+}
+
+.slide-top-right {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   SLAYT BAŞLIK HİYERARŞİSİ
+   ========================================================================== */
+
+.slide-head {
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+.slide-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.slide--dark .slide-title {
+  color: var(--dark-text);
+}
+
+.slide-title em {
+  font-style: italic;
+  color: var(--accent-primary);
+  font-weight: 500;
+}
+
+.slide--dark .slide-title em {
+  color: var(--term-prompt);
+}
+
+.slide-lead {
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  max-width: 920px;
+}
+
+.slide--dark .slide-lead {
+  color: var(--dark-text-secondary);
+}
+
+.slide-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   ORTAK EDİTORYAL BİLEŞENLER (KARTLAR, ROZETLER, TERMİNALLER, TABLOLAR)
+   ========================================================================== */
+
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.card:hover {
+  border-color: var(--border-strong);
+}
+
+.card--tinted {
+  background: var(--surface-elevated);
+}
+
+.card--accent-left {
+  border-left: 4px solid var(--accent-primary);
+}
+
+.card--tech-left {
+  border-left: 4px solid var(--accent-tech);
+}
+
+.card--dark {
+  background: var(--dark-surface);
+  border: 1px solid var(--dark-border);
+  color: var(--dark-text);
+  box-shadow: none;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 6px;
+  display: inline-block;
+}
+
+.eyebrow--tech {
+  color: var(--accent-tech);
+}
+
+.slide--dark .eyebrow {
+  color: var(--term-prompt);
+}
+
+.slide--dark .eyebrow--tech {
+  color: var(--accent-tech-light);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-heading);
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+
+.card-text {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+code.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  font-weight: 600;
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.slide--dark code.inline-code {
+  background: var(--dark-elevated);
+  color: var(--term-flag);
+  border-color: var(--dark-border);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.pill--open {
+  color: var(--status-open);
+  background: var(--status-open-bg);
+  border-color: rgba(47, 93, 80, 0.28);
+}
+
+.pill--filtered {
+  color: var(--status-filtered);
+  background: var(--status-filtered-bg);
+  border-color: rgba(168, 107, 34, 0.28);
+}
+
+.pill--closed {
+  color: var(--status-closed);
+  background: var(--status-closed-bg);
+  border-color: rgba(148, 59, 46, 0.28);
+}
+
+.pill--info {
+  color: var(--status-info);
+  background: var(--status-info-bg);
+  border-color: rgba(76, 96, 107, 0.28);
+}
+
+.pill--accent {
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+  border-color: rgba(156, 92, 52, 0.26);
+}
+
+/* --- Koyu Espresso Terminal Bloğu (Temayla Bütünleşik) --- */
+.terminal {
+  background: var(--term-bg);
+  border: 1px solid var(--term-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  color: var(--term-text);
+  box-shadow: 0 10px 26px rgba(27, 19, 14, 0.18);
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--term-header);
+  border-bottom: 1px solid rgba(217, 155, 82, 0.16);
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--term-comment);
+}
+
+.terminal-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.term-glyph {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--term-prompt);
+  transform: rotate(45deg);
+}
+
+.term-glyph--sage {
+  background: var(--accent-tech-light);
+}
+
+.terminal-body {
+  padding: 14px 18px;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  line-height: 1.62;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-prompt { color: var(--term-prompt); font-weight: 700; }
+.t-cmd { color: var(--term-text); font-weight: 700; }
+.t-flag { color: var(--term-flag); font-weight: 600; }
+.t-target { color: var(--term-target); font-weight: 600; }
+.t-comment { color: var(--term-comment); }
+.t-open { color: #8AC4AE; font-weight: 700; }
+.t-warn { color: #E4A85F; font-weight: 600; }
+
+/* ==========================================================================
+   SLAYT 01 — KAPAK (KOYU ESPRESSO + 3D AĞ KÜRESİ)
+   ========================================================================== */
+
+.cover-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 36px;
+  align-items: center;
+  min-height: 0;
+}
+
+.cover-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-tech-light);
+  background: rgba(111, 169, 150, 0.12);
+  border: 1px solid rgba(111, 169, 150, 0.3);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 22px;
+}
+
+.cover-kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-tech-light);
+  box-shadow: 0 0 8px rgba(111, 169, 150, 0.8);
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-size: 68px;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--dark-text);
+  margin-bottom: 10px;
+}
+
+.cover-title-sub {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--term-prompt);
+  margin-top: 6px;
+}
+
+.cover-desc {
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--dark-text-secondary);
+  margin: 22px 0 32px;
+  max-width: 560px;
+}
+
+.cover-meta {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--dark-border);
+}
+
+.cover-meta-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--dark-text-muted);
+  margin-bottom: 4px;
+}
+
+.cover-meta-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dark-text);
+}
+
+.cover-stage-3d {
+  position: relative;
+  width: 100%;
+  height: 490px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--dark-border);
+  background: radial-gradient(circle at 50% 50%, rgba(47, 93, 80, 0.14) 0%, rgba(35, 24, 18, 0.72) 72%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-stage-3d canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.canvas-hud {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--dark-text-muted);
+  pointer-events: none;
+}
+
+.canvas-hud strong {
+  color: var(--term-flag);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   SLAYT 02 — NMAP NEDİR & ZAMAN ÇİZELGESİ
+   ========================================================================== */
+
+.s2-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 28px;
+  flex: 1;
+  min-height: 0;
+}
+
+.mission-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.mission-item {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+  align-items: center;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.mission-num {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--accent-primary);
+  line-height: 1;
+  padding-top: 2px;
+}
+
+.mission-item h3 {
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 4px;
+}
+
+.mission-item p {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.timeline-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.timeline-card {
+  flex: 1;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.timeline-track {
+  position: relative;
+  padding-left: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.timeline-track::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-primary), var(--accent-tech));
+}
+
+.timeline-node {
+  position: relative;
+}
+
+.timeline-node::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--surface-card);
+  border: 2.5px solid var(--accent-primary);
+}
+
+.timeline-node:last-child::before {
+  border-color: var(--accent-tech);
+  background: var(--accent-tech);
+}
+
+.timeline-year {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.timeline-node:last-child .timeline-year {
+  color: var(--accent-tech);
+}
+
+.timeline-desc {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.facts-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.fact-box {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.fact-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.fact-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   SLAYT 03 — SIZMA TESTİ ZİNCİRİ (3D İZOMETRİK BORU HATTI + KARTLAR)
+   ========================================================================== */
+
+.chain-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 13px;
+  flex: 1;
+  min-height: 0;
+}
+
+.chain-3d-banner {
+  background: var(--dark-canvas);
+  border: 1px solid var(--term-border);
+  border-radius: var(--radius-md);
+  height: 154px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 10px 24px rgba(27, 19, 14, 0.16);
+}
+
+.chain-3d-banner canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.chain-flow {
+  display: grid;
+  grid-template-columns: 1.22fr 24px 1fr 24px 1fr 24px 1fr;
+  align-items: stretch;
+  gap: 0;
+}
+
+.chain-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-primary);
+}
+
+.chain-stage {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast);
+}
+
+.chain-stage--hero {
+  background: var(--dark-canvas);
+  color: var(--dark-text);
+  border: 2px solid var(--accent-primary);
+  box-shadow: 0 10px 24px rgba(42, 28, 21, 0.2);
+}
+
+.chain-step-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.chain-stage--hero .chain-step-tag {
+  color: var(--accent-tech-light);
+}
+
+.chain-stage h3 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.18;
+}
+
+.chain-stage--hero h3 {
+  color: var(--dark-text);
+  font-size: 21px;
+}
+
+.chain-tools {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+  padding: 3px 8px;
+  border-radius: 5px;
+  display: inline-block;
+  align-self: flex-start;
+}
+
+.chain-stage--hero .chain-tools {
+  color: var(--term-prompt);
+  background: rgba(217, 155, 82, 0.16);
+}
+
+.chain-stage p {
+  font-size: 13.5px;
+  line-height: 1.38;
+  color: var(--text-secondary);
+}
+
+.chain-stage--hero p {
+  color: var(--dark-text-secondary);
+}
+
+.handoff-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.handoff-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent-tech);
+  border-radius: var(--radius-md);
+  padding: 12px 15px;
+}
+
+.handoff-card h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 3px;
+}
+
+.handoff-card p {
+  font-size: 13.2px;
+  line-height: 1.38;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   SLAYT 04 — CİHAZ KEŞFİ + 3D PORT KALKANI & 6 PORT DURUMU
+   ========================================================================== */
+
+.s4-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.s4-top-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 16px;
+  height: 144px;
+  flex-shrink: 0;
+}
+
+.discovery-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cmd-pill-card {
+  flex: 1;
+  background: var(--dark-canvas);
+  color: var(--dark-text);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--term-border);
+}
+
+.cmd-pill-flag {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--term-prompt);
+  background: rgba(217, 155, 82, 0.14);
+  padding: 5px 11px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.cmd-pill-info h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--dark-text);
+  margin-bottom: 1px;
+}
+
+.cmd-pill-info p {
+  font-size: 12.6px;
+  color: var(--dark-text-secondary);
+  line-height: 1.32;
+}
+
+.ports-3d-box {
+  background: var(--dark-canvas);
+  border: 1px solid var(--term-border);
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.ports-3d-box canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.port-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.port-state-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.port-state-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.port-state-name {
+  font-family: var(--font-mono);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.port-state-card p {
+  font-size: 14.5px;
+  line-height: 1.44;
+  color: var(--text-secondary);
+}
+
+.port-state-hint {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+/* ==========================================================================
+   SLAYT 05 — PORT TARAMA TÜRLERİ + CANLI 3D PAKET AKIŞI
+   ========================================================================== */
+
+.s5-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+.packet-stage-wrap {
+  background: var(--dark-canvas);
+  border: 1px solid var(--term-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  height: 224px;
+  flex-shrink: 0;
+}
+
+.packet-controls {
+  background: var(--dark-surface);
+  border-right: 1px solid var(--dark-border);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.packet-controls-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dark-text-muted);
+  margin-bottom: 8px;
+}
+
+.mode-btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mode-btn {
+  text-align: left;
+  background: rgba(245, 239, 230, 0.04);
+  border: 1px solid var(--dark-border);
+  color: var(--dark-text-secondary);
+  border-radius: 6px;
+  padding: 8px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.mode-btn:hover {
+  border-color: var(--term-prompt);
+  color: var(--dark-text);
+}
+
+.mode-btn.is-active {
+  background: rgba(217, 155, 82, 0.18);
+  border-color: var(--term-prompt);
+  color: var(--dark-text);
+}
+
+.mode-btn code {
+  font-family: var(--font-mono);
+  color: var(--term-prompt);
+  font-weight: 700;
+}
+
+.packet-canvas-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.packet-canvas-box canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  flex: 1;
+}
+
+.compare-table th {
+  background: var(--surface-elevated);
+  color: var(--text-heading);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.compare-table td {
+  padding: 12px 16px;
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-faint);
+  vertical-align: middle;
+}
+
+.compare-table tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-table td:first-child {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent-primary);
+  white-space: nowrap;
+}
+
+.compare-table strong {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   SLAYT 06 — DERİN KEŞİF & 3D İZOMETRİK -A KATMANLARI
+   ========================================================================== */
+
+.s6-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 28px;
+  flex: 1;
+  min-height: 0;
+}
+
+.s6-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.timing-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+}
+
+.timing-scale {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.t-slot {
+  text-align: center;
+  padding: 8px 4px;
+  border-radius: 6px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.t-slot--sweet {
+  background: var(--accent-tech-soft);
+  border-color: var(--accent-tech);
+}
+
+.t-slot-code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.t-slot--sweet .t-slot-code {
+  color: var(--accent-tech);
+}
+
+.t-slot-name {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* 3D İzometrik -A Yığın Kartları (Ekstrüde 3D Kalınlık + Açılma Modu) */
+.iso-stack-panel {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.iso-explode-btn {
+  background: var(--accent-soft);
+  border: 1px solid rgba(156, 92, 52, 0.34);
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.iso-explode-btn:hover,
+.iso-explode-btn.is-active {
+  background: var(--accent-primary);
+  color: #FFF8EE;
+}
+
+.iso-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1150px;
+  padding: 8px 0;
+}
+
+@keyframes isoLevitate {
+  0%, 100% { transform: rotateX(15deg) rotateY(-13deg) rotateZ(1.2deg) translateY(0px); }
+  50% { transform: rotateX(17deg) rotateY(-11deg) rotateZ(0.8deg) translateY(-5px); }
+}
+
+.iso-stack {
+  width: 100%;
+  max-width: 472px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  transform: rotateX(15deg) rotateY(-13deg) rotateZ(1.2deg);
+  transform-style: preserve-3d;
+  animation: isoLevitate 6.5s ease-in-out infinite;
+  transition: transform 380ms var(--ease-out), gap 380ms var(--ease-out);
+}
+
+.iso-stack:hover {
+  animation-play-state: paused;
+  transform: rotateX(7deg) rotateY(-5deg) rotateZ(0deg);
+}
+
+.iso-stack.is-exploded {
+  animation: none;
+  transform: rotateX(22deg) rotateY(-18deg) rotateZ(2deg) translateY(-4px);
+  gap: 17px;
+}
+
+.iso-layer {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 5px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  align-items: center;
+  gap: 14px;
+  box-shadow:
+    -3px 4px 0 #D8C7B2,
+    -6px 8px 0 rgba(62, 42, 31, 0.14),
+    -12px 16px 24px rgba(42, 28, 21, 0.14);
+  transition: transform 280ms var(--ease-out), border-color 240ms var(--ease-out), background 240ms, box-shadow 280ms;
+}
+
+.iso-stack.is-exploded .iso-layer:nth-child(1) { transform: translate3d(14px, -6px, 38px); }
+.iso-stack.is-exploded .iso-layer:nth-child(2) { transform: translate3d(5px, -2px, 24px); }
+.iso-stack.is-exploded .iso-layer:nth-child(3) { transform: translate3d(-4px, 2px, 12px); }
+.iso-stack.is-exploded .iso-layer:nth-child(4) { transform: translate3d(-12px, 6px, 0px); }
+
+.iso-layer:hover {
+  transform: translate3d(14px, -4px, 28px) !important;
+  background: var(--surface-card);
+  border-left-color: var(--accent-tech);
+  box-shadow:
+    -4px 5px 0 #C9B59E,
+    -14px 20px 28px rgba(42, 28, 21, 0.2);
+}
+
+.iso-layer-flag {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.iso-layer:hover .iso-layer-flag {
+  color: var(--accent-tech);
+}
+
+.iso-layer-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.iso-layer-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   SLAYT 07 — NSE (NMAP SCRIPTING ENGINE)
+   ========================================================================== */
+
+.s7-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+}
+
+.s7-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 0;
+}
+
+.nse-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.metric-tile {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+}
+
+.nse-3d-viewport {
+  flex: 1;
+  min-height: 0;
+  background: var(--dark-canvas);
+  border: 1px solid var(--term-border);
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(27, 19, 14, 0.16);
+}
+
+.nse-3d-viewport canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.metric-big {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--accent-primary);
+  line-height: 1.05;
+}
+
+.metric-big--tech {
+  color: var(--accent-tech);
+}
+
+.metric-label {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.nse-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nse-group-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 15px 18px;
+}
+
+.nse-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.nse-group-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 7px;
+}
+
+.cat-tag {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.cat-tag--safe {
+  background: var(--status-open-bg);
+  border-color: rgba(47, 93, 80, 0.28);
+  color: var(--status-open);
+}
+
+.cat-tag--warn {
+  background: var(--status-filtered-bg);
+  border-color: rgba(168, 107, 34, 0.28);
+  color: var(--status-filtered);
+}
+
+.cat-tag--risk {
+  background: var(--status-closed-bg);
+  border-color: rgba(148, 59, 46, 0.28);
+  color: var(--status-closed);
+}
+
+/* ==========================================================================
+   SLAYT 08 — ZENMAP 3D TOPOLOJİ & ÇIKTI FORMATLARI
+   ========================================================================== */
+
+.s8-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+  flex: 1;
+  min-height: 0;
+}
+
+.zenmap-panel {
+  background: var(--dark-canvas);
+  border: 1px solid var(--term-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.zenmap-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  background: var(--dark-surface);
+  border-bottom: 1px solid var(--dark-border);
+}
+
+.zenmap-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--dark-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.view-toggle-btn {
+  background: rgba(217, 155, 82, 0.14);
+  border: 1px solid var(--dark-border-strong);
+  color: var(--term-flag);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background var(--dur-fast);
+}
+
+.view-toggle-btn:hover {
+  background: rgba(217, 155, 82, 0.26);
+}
+
+.zenmap-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  cursor: grab;
+}
+
+.zenmap-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+.zenmap-canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.zenmap-node-inspector {
+  background: rgba(35, 24, 18, 0.92);
+  border-top: 1px solid var(--dark-border);
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--dark-text-secondary);
+}
+
+.zenmap-node-inspector strong {
+  color: var(--dark-text);
+  font-family: var(--font-mono);
+}
+
+.screenshot-slot {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: #1A120E;
+}
+
+.screenshot-slot.is-visible {
+  display: flex;
+}
+
+.screenshot-slot img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid var(--dark-border);
+}
+
+.screenshot-empty {
+  text-align: center;
+  max-width: 390px;
+  color: var(--dark-text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.screenshot-empty code {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--term-prompt);
+  background: var(--dark-surface);
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--dark-border);
+}
+
+.s8-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.output-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.output-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+}
+
+.output-flag {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.output-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin: 2px 0;
+}
+
+.output-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.38;
+}
+
+.suite-strip {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+}
+
+.suite-items {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.suite-chip {
+  flex: 1;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.suite-chip strong {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-tech);
+  display: block;
+}
+
+.suite-chip span {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   SLAYT 09 — KULLANIM ALANLARI (2+3 ASİMETRİK BENTO)
+   ========================================================================== */
+
+.bento-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.bento-row-top {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 14px;
+  flex: 1;
+}
+
+.bento-row-bot {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  flex: 1;
+}
+
+.domain-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.domain-card--featured {
+  background: linear-gradient(135deg, #2A1D16 0%, #231812 100%);
+  color: var(--dark-text);
+  border-color: var(--accent-primary);
+}
+
+.domain-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-bottom: 6px;
+}
+
+.domain-card--featured .domain-num {
+  color: var(--accent-tech-light);
+}
+
+.domain-card h3 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.domain-card--featured h3 {
+  color: var(--dark-text);
+}
+
+.domain-card p {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.domain-card--featured p {
+  color: var(--dark-text-secondary);
+}
+
+.domain-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-faint);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-tech);
+  font-weight: 600;
+}
+
+.domain-card--featured .domain-foot {
+  border-top-color: var(--dark-border);
+  color: var(--term-flag);
+}
+
+/* ==========================================================================
+   SLAYT 10 — SOMUT KOMUT REÇETELERİ (SÖZDİZİMİ ANATOMİSİ)
+   ========================================================================== */
+
+.recipe-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.recipe-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+}
+
+.recipe-meta {
+  background: var(--surface-elevated);
+  border-right: 1px solid var(--border-subtle);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.recipe-meta h3 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.recipe-meta p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.recipe-code-col {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.recipe-cmd-line {
+  background: var(--term-bg);
+  color: var(--term-text);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  padding: 11px 16px;
+  border-radius: 7px;
+  border: 1px solid var(--term-border);
+}
+
+.anatomy-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.anatomy-chip {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  padding: 3px 9px;
+}
+
+.anatomy-chip code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-right: 4px;
+}
+
+/* ==========================================================================
+   SLAYT 11 — WEB GÜVENLİĞİ & 3D HTTPS/HTTP KATMAN TARAYICISI
+   ========================================================================== */
+
+.s11-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.s11-top-band {
+  display: grid;
+  grid-template-columns: 1.38fr 0.62fr;
+  gap: 16px;
+  height: 114px;
+  flex-shrink: 0;
+}
+
+.s11-top-band .terminal {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.web-3d-box {
+  background: var(--dark-canvas);
+  border: 1px solid var(--term-border);
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(27, 19, 14, 0.16);
+}
+
+.web-3d-box canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.web-script-table tbody tr {
+  transition: background 180ms var(--ease-out);
+}
+
+.web-script-table tbody tr:hover,
+.web-script-table tbody tr.is-focused {
+  background: var(--surface-hover);
+}
+
+.web-script-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  flex: 1;
+}
+
+.web-script-table th {
+  background: var(--surface-elevated);
+  color: var(--text-heading);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  padding: 10px 15px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.web-script-table td {
+  padding: 11px 15px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-faint);
+  vertical-align: middle;
+}
+
+.web-script-table tr:last-child td {
+  border-bottom: none;
+}
+
+.script-name {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent-tech);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   SLAYT 12 — UYGULAMALI ÇIKTI ANALİZİ (KOYU ESPRESSO + 4 ADIM VURGULAMA)
+   ========================================================================== */
+
+.s12-grid {
+  display: grid;
+  grid-template-columns: 1.32fr 0.68fr;
+  gap: 22px;
+  flex: 1;
+  min-height: 0;
+}
+
+.analysis-terminal {
+  display: flex;
+  flex-direction: column;
+  background: #1B120D;
+  border: 1px solid var(--dark-border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.analysis-lines {
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 13.3px;
+  line-height: 1.56;
+  color: var(--term-text);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.term-line {
+  padding: 2px 10px;
+  border-left: 3px solid transparent;
+  border-radius: 0 4px 4px 0;
+  transition: background 220ms, border-color 220ms, opacity 220ms;
+  white-space: pre;
+}
+
+.analysis-lines.has-focus .term-line {
+  opacity: 0.42;
+}
+
+.analysis-lines.has-focus .term-line.is-lit {
+  opacity: 1;
+  background: var(--term-highlight-bg);
+  border-left-color: var(--term-highlight-border);
+}
+
+.s12-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.scanme-3d-box {
+  height: 126px;
+  background: #1B120D;
+  border: 1px solid var(--dark-border-strong);
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.scanme-3d-box canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.step-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: space-between;
+  flex: 1;
+  min-height: 0;
+}
+
+.step-card {
+  width: 100%;
+  text-align: left;
+  background: var(--dark-surface);
+  border: 1px solid var(--dark-border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  color: var(--dark-text);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.step-card:hover {
+  border-color: var(--dark-border-strong);
+  background: var(--dark-elevated);
+}
+
+.step-card.is-active {
+  border-color: var(--term-prompt);
+  background: rgba(217, 155, 82, 0.14);
+  box-shadow: inset 3px 0 0 var(--term-prompt);
+}
+
+.step-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.step-card-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--term-prompt);
+}
+
+.step-card h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--dark-text);
+}
+
+.step-card p {
+  font-size: 12.6px;
+  line-height: 1.38;
+  color: var(--dark-text-secondary);
+}
+
+/* Kontrollü Manyetik 3D Kart Eğimi + Dinamik Speküler Işık + İç Z-Paralaks */
+[data-tilt-3d] {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 240ms var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow 240ms var(--ease-out);
+}
+
+[data-tilt-3d]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 245, 228, 0.42),
+    rgba(217, 155, 82, 0.08) 45%,
+    transparent 75%
+  );
+  transition: opacity 220ms var(--ease-out);
+}
+
+.slide--dark [data-tilt-3d]::after,
+.domain-card--featured[data-tilt-3d]::after,
+.chain-stage--hero[data-tilt-3d]::after {
+  background: radial-gradient(
+    300px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(217, 155, 82, 0.22),
+    rgba(114, 176, 155, 0.08) 45%,
+    transparent 75%
+  );
+}
+
+[data-tilt-3d]:hover {
+  box-shadow:
+    0 16px 32px rgba(42, 28, 21, 0.13),
+    -2px 3px 0 rgba(156, 92, 52, 0.16);
+}
+
+[data-tilt-3d]:hover::after {
+  opacity: 1;
+}
+
+/* Kart içi yüzen Z-ekseni katmanları */
+[data-tilt-3d] .mission-num,
+[data-tilt-3d] .domain-num,
+[data-tilt-3d] .output-flag,
+[data-tilt-3d] .port-state-head,
+[data-tilt-3d] .chain-tools,
+[data-tilt-3d] .takeaway-idx,
+[data-tilt-3d] .eyebrow {
+  transform: translateZ(16px);
+}
+
+/* Slayt 10: 3D Komut Kartı Tarama Işık Çizgisi */
+.recipe-card[data-tilt-3d] .recipe-cmd-line {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(12px);
+}
+
+.recipe-card[data-tilt-3d]:hover .recipe-cmd-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  background: linear-gradient(90deg, transparent, rgba(217, 155, 82, 0.22), transparent);
+  animation: cmdScanSweep 1.15s var(--ease-out) forwards;
+  pointer-events: none;
+}
+
+@keyframes cmdScanSweep {
+  from { left: -90px; }
+  to { left: 105%; }
+}
+
+/* ==========================================================================
+   SLAYT 13 — ETİK, YASAL SINIRLAR & KAPANIŞ
+   ========================================================================== */
+
+.s13-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+}
+
+.ethics-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rule-box {
+  flex: 1;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ethics-note {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.rule-box--allow {
+  border-left: 4px solid var(--status-open);
+}
+
+.rule-box--deny {
+  border-left: 4px solid var(--status-closed);
+}
+
+.rule-box h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 6px;
+}
+
+.rule-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rule-list li {
+  font-size: 14.5px;
+  line-height: 1.42;
+  color: var(--text-secondary);
+  padding-left: 16px;
+  position: relative;
+}
+
+.rule-list li::before {
+  content: "•";
+  position: absolute;
+  left: 2px;
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+.takeaways-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.takeaway-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.takeaway-item {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.takeaway-idx {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-tech);
+  background: var(--accent-tech-soft);
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.takeaway-item p {
+  font-size: 14.5px;
+  line-height: 1.44;
+  color: var(--text-secondary);
+}
+
+.takeaway-item strong {
+  color: var(--text-primary);
+}
+
+.closing-banner {
+  background: var(--dark-canvas);
+  color: var(--dark-text);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--term-border);
+}
+
+.closing-banner h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--dark-text);
+}
+
+.closing-banner span {
+  display: block;
+  font-size: 13.5px;
+  color: var(--dark-text-secondary);
+  margin-top: 2px;
+}
+
+.closing-ref {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--term-prompt);
+}
+
+/* ==========================================================================
+   MİNİMAL YÜZEN GEÇİŞ KONTROLÜ (SADE · İZLEMEYİ ENGELLEMEZ)
+   ========================================================================== */
+
+.minimal-nav {
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(24, 16, 12, 0.72);
+  border: 1px solid rgba(242, 232, 216, 0.16);
+  backdrop-filter: blur(8px);
+  opacity: 0.24;
+  transition: opacity 220ms var(--ease-out);
+  z-index: 20;
+}
+
+.minimal-nav:hover,
+.minimal-nav:focus-within {
+  opacity: 0.96;
+}
+
+.mini-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: rgba(245, 239, 230, 0.08);
+  color: var(--dark-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+
+.mini-btn:hover:not(:disabled) {
+  background: rgba(217, 155, 82, 0.28);
+  border-color: rgba(217, 155, 82, 0.55);
+}
+
+.mini-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.mini-counter {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--dark-text-secondary);
+  padding: 0 4px;
+  min-width: 48px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   HAREKET KISITLAMASI (ACCESSIBILITY)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .slide .slide-head,
+  .slide .slide-body,
+  .slide .cover-stage-3d,
+  .slide .cover-grid > div:first-child,
+  .iso-stack,
+  .iso-layer,
+  .deck-viewport {
+    transition: none !important;
+    animation: none !important;
+  }
+  .slide,
+  .slide .slide-head,
+  .slide .slide-body,
+  .slide .cover-stage-3d,
+  .slide .cover-grid > div:first-child {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ==========================================================================
+   16:9 PDF / YAZDIRMA ÇIKTISI
+   ========================================================================== */
+
+@page {
+  size: 1280px 720px;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: auto;
+    height: auto;
+    overflow: visible;
+    background: #FFFFFF;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .minimal-nav {
+    display: none !important;
+  }
+
+  .app-shell,
+  .workspace,
+  .stage-area,
+  .deck-viewport {
+    display: block !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    background: none !important;
+  }
+
+  .slide,
+  .slide .slide-head,
+  .slide .slide-body,
+  .slide .cover-stage-3d,
+  .slide .cover-grid > div:first-child {
+    position: relative !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .slide {
+    page-break-after: always;
+    break-after: page;
+    width: 1280px !important;
+    height: 720px !important;
+  }
+
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}

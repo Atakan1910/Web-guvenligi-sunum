@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nmap (Network Mapper) — Web Güvenliği ve Sızma Testi | Atakan Albayrak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/presentation.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <div class="workspace">
+      <main class="stage-area" aria-label="Sunum Sahnesi">
+        <div class="deck-viewport" id="deck-viewport">
+
+          <!-- ================================================================
+               SLAYT 01 — KAPAK (KOYU ESPRESSO + 3D AĞ KÜRESİ)
+               ================================================================ -->
+          <section
+            class="slide slide--dark is-active"
+            data-slide="1"
+            data-title="Nmap (Network Mapper)"
+            data-duration="~0 dk 25 sn"
+            aria-label="Slayt 1: Kapak"
+          >
+            <div class="slide-progress-line" style="width: 7.7%"></div>
+            <header class="slide-top">
+              <div class="slide-top-left">
+                <span class="slide-index-badge">01 / 13</span>
+                <span class="slide-top-sep" aria-hidden="true"></span>
+                <span>KAPAK · YAZILIM TANITIMI</span>
+              </div>
+              <div class="slide-top-right">NMAP.ORG · V7.99</div>
+            </header>
+
+            <div class="cover-grid">
+              <div>
+                <div class="cover-kicker">
+                  <span class="cover-kicker-dot" aria-hidden="true"></span>
+                  1. Web Güvenliği ve Sızma Testi
+                </div>
+                <h1 class="cover-title">
+                  Nmap
+                  <span class="cover-title-sub">Network Mapper</span>
+                </h1>
+                <p class="cover-desc">
+                  Ağ keşfi, port analizi, servis tespiti ve güvenlik denetimi için
+                  endüstri standardı açık kaynaklı ağ haritalayıcı.
+                </p>
+
+                <div class="cover-meta">
+                  <div>
+                    <div class="cover-meta-label">Hazırlayan</div>
+                    <div class="cover-meta-value">Atakan Albayrak</div>
+                  </div>
+                  <div>
+                    <div class="cover-meta-label">Tarih</div>
+                    <div class="cover-meta-value">24 Aralık</div>
+                  </div>
+                  <div>
+                    <div class="cover-meta-label">Odak Alanı</div>
+                    <div class="cover-meta-value">Keşif &amp; Bilgi Toplama</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cover-stage-3d" aria-label="Etkileşimli 3D Nmap Ağ Haritası">
+                <canvas id="canvas-cover-3d" width="520" height="490"></canvas>
+                <div class="canvas-hud">
+                  <span>3D AĞ DÜĞÜM HARİTASI · <strong>CANLI</strong></span>
+                  <span>22 · 80 · 443 · 9929</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SLAYT 02 — NMAP NEDİR VE HANGİ AMAÇLA GELİŞTİRİLDİ?
+               ================================================================ -->
+          <section
+            class="slide"
+            data-slide="2"
+            data-title="Nmap Nedir? Geliştirilme Amacı"
+            data-duration="~0 dk 45 sn"
+            aria-label="Slayt 2: Nmap Nedir ve Kullanım Amacı"
+          >
+            <div class="slide-progress-line" style="width: 15.4%"></div>
+            <header class="slide-top">
+              <div class="slide-top-left">
+                <span class="slide-index-badge">02 / 13</span>
+                <span class="slide-top-sep" aria-hidden="true"></span>
+                <span>KRİTER 1 · KULLANIM AMACI</span>
+              </div>
+              <div class="slide-top-right">AĞ KEŞFİ &amp; HARİTALAMA</div>
+            </header>
+
+            <div class="slide-head">
+              <h2 class="slide-title">Nmap Nedir ve <em>Hangi Amaçla</em> Geliştirildi?</h2>
+              <p class="slide-lead">
+                Ham IP paketleriyle bir ağdaki cihazları, açık portları ve çalışan servisleri görünür kılan ücretsiz güvenlik tarayıcısıdır.
+              </p>
+            </div>
+
+            <div class="slide-body">
+              <div class="s2-grid">
+                <div class="mission-list">
+                  <article class="mission-item" data-tilt-3d>
+                    <div class="mission-num">01</div>
+                    <div>
+                      <h3>Ağı Görünür Kılmak</h3>
+                      <p>Hangi cihazların aktif olduğunu ve hangi portlardan dışarıya hizmet verdiğini haritalar.</p>
+                    </div>
+                  </article>
+                  <article class="mission-item" data-tilt-3d>
+                    <div class="mission-num">02</div>
+                    <div>
+                      <h3>Saldırı Yüzeyini Ölçmek</h3>
+                      <p>Açık servislerin yazılım sürümünü ve gereksiz erişim noktalarını test öncesinde ortaya çıkarır.</p>
+                    </div>
+                  </article>
+                  <article class="mission-item" data-tilt-3d>
+                    <div class="mission-num">03</div>
+                    <div>
+                      <h3>Ölçeklenebilir Denetim</h3>
+                      <p>Tek bir sunucudan binlerce IP'lik kurumsal ağlara kadar tekrarlanabilir taramalar yürütür.</p>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="timeline-panel">
+                  <div class="timeline-card" data-tilt-3d>
+                    <span class="eyebrow">TARİHSEL GELİŞİM</span>
+                    <div class="timeline-track">
+                      <div class="timeline-node">
+                        <div class="timeline-year">1997 · Phrack #51</div>
+                        <p class="timeline-desc">Gordon "Fyodor" Lyon tarafından <em>The Art of Port Scanning</em> makalesiyle yayımlandı.</p>
+                      </div>
+                      <div class="timeline-node">
+                        <div class="timeline-year">2000'ler · NSE &amp; Zenmap</div>
+                        <p class="timeline-desc">Lua betik motoru (NSE) ve görsel arayüz Zenmap ile güvenlik denetim platformuna dönüştü.</p>
+                      </div>
+                      <div class="timeline-node">
+                        <div class="timeline-year">2026 · Nmap 7.99 Serisi</div>
+                        <p class="timeline-desc">Güncel OS/servis parmak izleri, TLS 1.3 desteği ve 600+ hazır güvenlik betiği.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="facts-strip">
+                    <div class="fact-box">
+                      <div class="fact-label">Lisans</div>
+                      <div class="fact-val">NPSL (Ücretsiz)</div>
+                    </div>
+                    <div class="fact-box">
+                      <div class="fact-label">Platform</div>
+                      <div class="fact-val">Linux · Win · macOS</div>
+                    </div>
+                    <div class="fact-box">
+                      <div class="fact-label">Temel Görev</div>
+                      <div class="fact-val">Ağ Haritalama</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SLAYT 03 — SIZMA TESTİ ZİNCİRİNDE NMAP'İN YERİ
+               ================================================================ -->
+          <section
+            class="slide"
+            data-slide="3"
+            data-title="Sızma Testi Zincirinde Nmap'in Yeri"
+            data-duration="~0 dk 50 sn"
+            aria-label="Slayt 3: Sızma Testi Sürecinde Nmap'in Konumu"
+          >
+            <div class="slide-progress-line" style="width: 23.1%"></div>
+            <header class="slide-top">
+              <div class="slide-top-left">
+                <span class="slide-index-badge">03 / 13</span>
+                <span class="slide-top-sep" aria-hidden="true"></span>
+                <span>SINIF İÇİ KONUMLANDIRMA</span>
+              </div>
+              <div class="slide-top-right">3D SIZMA TESTİ AKIŞ HATTI</div>
+            </header>
+
+            <div class="slide-head">
+              <h2 class="slide-title">Sızma Testi Zincirinde <em>İlk Adım:</em> Nmap</h2>
+              <p class="slide-lead">
+                Web güvenliği testleri hedefi tanımadan başlamaz; Nmap ürettiği keşif haritasıyla diğer araçlara yön verir.
+              </p>
+            </div>
+
+            <div class="slide-body">
+              <div class="chain-wrap">
+                <div class="chain-3d-banner" aria-label="3D İzometrik Sızma Testi Veri Akışı">
+                  <canvas id="canvas-chain-3d" width="1168" height="154"></canvas>
+                </div>
+
+                <div class="chain-flow" role="list" aria-label="Sızma Testi Araç Zinciri">
+                  <div class="chain-stage chain-stage--hero" role="listitem" data-tilt-3d>
+                    <div>
+                      <div class="chain-step-tag">01 · KEŞİF (RECONNAISSANCE)</div>
+                      <h3>Nmap</h3>
+                    </div>
+                    <span class="chain-tools">Port · Servis · OS</span>
+                    <p>Açık kapıları, web portlarını ve servis sürümlerini belirler.</p>
+                  </div>
+
+                  <div class="chain-arrow" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+
+                  <div class="chain-stage" role="listitem" data-tilt-3d>
+                    <div>
+                      <div class="chain-step-tag">02 · WEB ANALİZİ</div>
+                      <h3>Proxy &amp; Tarama</h3>
+                    </div>
+                    <span class="chain-tools">Burp Suite · OWASP ZAP</span>
+                    <p>Tespit edilen HTTP/HTTPS portlarında trafik ve uygulama testi yapar.</p>
+                  </div>
+
+                  <div class="chain-arrow" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+
+                  <div class="chain-stage" role="listitem" data-tilt-3d>
+                    <div>
+                      <div class="chain-step-tag">03 · VERİTABANI TESTİ</div>
+                      <h3>Enjeksiyon</h3>
+                    </div>
+                    <span class="chain-tools">SQLmap</span>
+                    <p>Web uç noktalarındaki parametrelerde SQL enjeksiyonu doğrular.</p>
+                  </div>
+
+                  <div class="chain-arrow" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+
+                  <div class="chain-stage" role="listitem" data-tilt-3d>
+                    <div>
+                      <div class="chain-step-tag">04 · DOĞRULAMA</div>
+                      <h3>İstismar</h3>
+                    </div>
+                    <span class="chain-tools">Metasploit</span>
+                    <p>Belirlenen eski servis sürümleri için uygun modülleri uygular.</p>
+                  </div>
+                </div>
+
+                <div class="handoff-bar">
+                  <div class="handoff-card" data-tilt-3d>
+                    <h4>Nmap → Burp Suite / OWASP ZAP</h4>
+                    <p>Standart dışı web portları (<code class="inline-code">8080</code>, <code class="inline-code">8443</code>) ve HTTP başlık verilerini aktarır.</p>
+                  </div>
+                  <div class="handoff-card" data-tilt-3d>
+                    <h4>Nmap → SQLmap</h4>
+                    <p><code class="inline-code">http-enum</code> ile açığa çıkan dinamik dizin ve yönetim panellerini hedefler.</p>
+                  </div>
+                  <div class="handoff-card" data-tilt-3d>
+                    <h4>Nmap → Metasploit</h4>
+                    <p><code class="inline-code">-oX</code> XML tarama çıktısı doğrudan <code class="inline-code">db_import</code> ile içe aktarılır.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SLAYT 04 — CİHAZ KEŞFİ + 3D PORT KALKANI VE 6 PORT DURUMU
+               ================================================================ -->
+          <section
+            class="slide"
+            data-slide="4"
+            data-title="Cihaz Keşfi ve 6 Port Durumu"
+            data-duration="~0 dk 50 sn"
+            aria-label="Slayt 4: Cihaz Keşfi ve Port Durumları"
+          >
+            <div class="slide-progress-line" style="width: 30.8%"></div>
+            <header class="slide-top">
+              <div class="slide-top-left">
+                <span class="slide-index-badge">04 / 13</span>
+                <span class="slide-top-sep" aria-hidden="true"></span>
+                <span>KRİTER 2 · TEMEL ÖZELLİKLER (1/5)</span>
+              </div>
+              <div class="slide-top-right">3D FİREWALL &amp; PORT KAPILARI</div>
+            </header>
+
+            <div class="slide-head">
+              <h2 class="slide-title">Cihaz Keşfi ve <em>6 Resmi Port Durumu</em></h2>
+              <p class="slide-lead">
+                Nmap önce hedef cihazın canlılığını yoklar; ardından portları ağ yanıtlarına göre altı kesin duruma ayırır.
+              </p>
+            </div>
+
+            <div class="slide-body">
+              <div class="s4-layout">
+                <div class="s4-top-grid">
+                  <div class="discovery-stack">
+                    <div class="cmd-pill-card">
+                      <div class="cmd-pill-info">
+                        <h3>Cihaz Keşfi (Ping Scan)</h3>
+                        <p>Port taramadan ağdaki aktif IP adreslerini listeler.</p>
+                      </div>
+                      <span class="cmd-pill-flag">-sn</span>
+                    </div>
+                    <div class="cmd-pill-card">
+                      <div class="cmd-pill-info">
+                        <h3>Keşfi Atla (No Ping)</h3>
+                        <p>Ping engelli duvarlarda hedefi canlı kabul eder.</p>
+                      </div>
+                      <span class="cmd-pill-flag">-Pn</span>
+                    </div>
+                  </div>
+
+                  <div class="ports-3d-box" aria-label="3D İzometrik Port ve Güvenlik Duvarı Simülasyonu">
+                    <canvas id="canvas-ports-3d" width="620" height="144"></canvas>
+                  </div>
+                </div>
+
+                <div class="port-matrix">
+                  <article class="port-state-card" data-tilt-3d>
+                    <div class="port-state-head">
+                      <span class="port-state-name">open</span>
+                      <span class="pill pill--open">Açık</span>
+                    </div>
+                    <p>Bir uygulama bu port üzerinden aktif TCP/UDP bağlantısı kabul ediyor.</p>
+                    <div class="port-state-hint">Birincil saldırı yüzeyi</div>
+                  </article>
+
+                  <article class="port-state-card" data-tilt-3d>
+                    <div class="port-state-head">
+                      <span class="port-state-name">closed</span>
+                      <span class="pill pill--closed">Kapalı</span>
+                    </div>
+                    <p>Port erişilebilir ve yanıt dönüyor; ancak portta dinleyen bir servis yok.</p>
+                    <div class="port-state-hint">Canlılık ve OS tespitine katkı</div>
+                  </article>
+
+                  <article class="port-state-card" data-tilt-3d>
+                    <div class="port-state-head">
+                      <span class="port-state-name">filtered</span>
+                      <span class="pill pill--filtered">Filtreli</span>
+                    </div>
+                    <p>Güvenlik duvarı veya yönlendirici paketleri engelliyor; durum netleşmiyor.</p>
+                    <div class="port-state-hint">Paket düşürme veya ICMP hata</div>
+                  </article>
+
+                  <article class="port-state-card" data-tilt-3d>
+                    <div class="port-state-head">
+                      <span class="port-state-name">unfiltered</span>
+                      <span class="pill pill--info">Filtresiz</span>
+                    </div>
+                    <p>Port erişilebilir ancak açık mı kapalı mı olduğu ayırt edilemiyor.</p>
+                    <div class="port-state-hint">ACK (-sA) kural haritalaması</div>
+                  </article>
+
+                  <article class="port-state-card" data-tilt-3d>
+                    <div class="port-state-head">
+                      <span class="port-state-name">open|filtered</span>
+                      <span class="pill pill--filtered">Belirsiz</span>
+                    </div>
+                    <p>Yanıt gelmediğinde portun açık mı yoksa filtrelenmiş mi olduğu bilinemez.</p>
+                    <div class="port-state-hint">UDP (-sU), FIN ve NULL tarama</div>
+                  </article>
+
+                  <article class="port-state-card" data-tilt-3d>
+                    <div class="port-state-head">
+                      <span class="port-state-name">closed|filtered</span>
+                      <span class="pill pill--info">Özel Durum</span>
+                    </div>
+                    <p>Portun kapalı mı yoksa filtrelenmiş mi olduğu netleştirilemiyor.</p>
+                    <div class="port-state-hint">Yalnızca Idle Scan (-sI)</div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SLAYT 05 — PORT TARAMA TÜRLERİ + CANLI 3D PAKET AKIŞI
+               ================================================================ -->
+          <section
+            class="slide"
+            data-slide="5"
+            data-title="Port Tarama Türleri: -sS, -sT ve -sU"
+            data-duration="~1 dk 00 sn"
+            aria-label="Slayt 5: Port Tarama Türleri"
+          >
+            <div class="slide-progress-line" style="width: 38.5%"></div>
+            <header class="slide-top">
+              <div class="slide-top-left">
+                <span class="slide-index-badge">05 / 13</span>
+                <span class="slide-top-sep" aria-hidden="true"></span>
+                <span>KRİTER 2 · TEMEL ÖZELLİKLER (2/5)</span>
+              </div>
+              <div class="slide-top-right">ETKİLEŞİMLİ 3D PAKET AKIŞI</div>
+            </header>
+
+            <div class="slide-head">
+              <h2 class="slide-title">Port Tarama Türleri: <em>-sS, -sT</em> ve <em>-sU</em></h2>
+              <p class="slide-lead">
+                Yetki düzeyine, protokole ve hız-gizlilik dengesine göre Nmap farklı paket teknikleri kullanır.
+              </p>
+            </div>
+
+            <div class="slide-body">
+              <div class="s5-layout">
+                <div class="packet-stage-wrap">
+                  <div class="packet-controls">
+                    <div>
+                      <div class="packet-controls-title">Canlı Paket Simülasyonu</div>
+                      <div class="mode-btn-group" role="tablist" aria-label="Tarama Tekniği Seçimi">
+                        <button type="button" class="mode-btn is-active" data-packet-mode="syn" role="tab" aria-selected="true">
+                          <span>SYN Half-Open</span>
+                          <code>-sS</code>
+                        </button>
+                        <button type="button" class="mode-btn" data-packet-mode="connect" role="tab" aria-selected="false">
+                          <span>TCP Connect</span>
+                          <code>-sT</code>
+                        </button>
+                        <button type="button" class="mode-btn" data-packet-mode="udp" role="tab" aria-selected="false">
+                          <span>UDP Tarama</span>
+                          <code>-sU</code>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="mono" id="packet-caption" style="font-size:11.5px; color:#CBBBA8;">
+                      SYN → SYN-ACK → RST (Yarım Açık)
+                    </div>
+                  </div>
+                  <div class="packet-canvas-box">
+                    <canvas id="canvas-packet-3d" width="920" height="224"></canvas>
+                  </div>
+                </div>
+
+                <table class="compare-table" aria-label="Port Tarama Türleri Karşılaştırması">
+                  <thead>
+                    <tr>
+                      <th>Parametre</th>
+                      <th>Teknik</th>
+                      <th>Çalışma Mantığı</th>
+                      <th>Yetki</th>
+                      <th>Öne Çıkan Özellik</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>-sS</td>
+                      <td><strong>TCP SYN (Half-Open)</strong></td>
+                      <td><code class="inline-code">SYN</code> gönderir, <code class="inline-code">SYN-ACK</code> gelince <code class="inline-code">RST</code> ile kapatır.</td>
+                      <td><span class="pill pill--accent">Root / Yönetici</span></td>
+                      <td>Varsayılan, hızlı ve daha az uygulama logu bırakır.</td>
+                    </tr>
+                    <tr>
+                      <td>-sT</td>
+                      <td><strong>TCP Connect</strong></td>
+                      <td>Sistem <code class="inline-code">connect()</code> çağrısıyla tam 3'lü el sıkışma kurar.</td>
+                      <td><span class="pill pill--open">Yetkisiz Çalışır</span></td>
+                      <td>Ham soket izni yokken kullanılır; loglarda kolay görünür.</td>
+                    </tr>
+                    <tr>
+                      <td>-sU</td>
+                      <td><strong>UDP Tarama</strong></td>
+                      <td>DNS (53), SNMP (161), DHCP (67) gibi UDP servislerini yoklar.</td>
+                      <td><span class="pill pill--accent">Root / Yönetici</span></td>
+                      <td>ICMP hız sınırları nedeniyle TCP taramadan yavaştır.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SLAYT 06 — DERİN KEŞİF: -sV, -O, ZAMANLAMA & 3D -A KATMANLARI
+               ================================================================ -->
+          <section
+            class="slide"
+            data-slide="6"
+            data-title="Derin Keşif: -sV, -O ve Agresif Tarama (-A)"
+            data-duration="~0 dk 50 sn"
+            aria-label="Slayt 6: Servis, İşletim Sistemi ve Agresif Tarama"
+          >
+            <div class="slide-progress-line" style="width: 46.2%"></div>
+            <header class="slide-top">
+              <div class="slide-top-left">
+                <span class="slide-index-badge">06 / 13</span>
+                <span class="slide-top-sep" aria-hidden="true"></span>
+                <span>KRİTER 2 · TEMEL ÖZELLİKLER (3/5)</span>
+              </div>
+              <div class="slide-top-right">PARMAK İZİ &amp; 3D MODÜL YIĞINI</div>
+            </header>
+
+            <div class="slide-head">
+              <h2 class="slide-title">Derin Keşif: <em>-sV, -O</em> ve Agresif Tarama (<em>-A</em>)</h2>
+              <p class="slide-lead">
+                Açık portu bilmek yetmez; çalışan yazılım sürümü ve işletim sistemi, zafiyet analizinin temel girdisidir.
+              </p>
+            </div>
+
+            <div class="slide-body">
+              <div class="s6-grid">
+                <div class="s6-left">
+                  <article class="card card--tech-left" data-tilt-3d>
+                    <span class="eyebrow eyebrow--tech">-sV · SERVİS VE SÜRÜM TESPİTİ</span>
+                    <h3 class="card-title">Açık Portta Ne Çalışıyor?</h3>
+                    <p class="card-text">
+                      Açık portlara protokol yoklamaları gönderir; dönen imzaları veritabanıyla eşleştirerek yazılım adı ve sürümünü belirler (<code class="inline-code">Apache 2.4.x</code>, <code class="inline-code">OpenSSH</code>).
+                    </p>
+                  </article>
+
+                  <article class="card card--accent-left" data-tilt-3d>
+                    <span class="eyebrow">-O · İŞLETİM SİSTEMİ TESPİTİ</span>
+                    <h3 class="card-title">TCP/IP Yığını Parmak İzi</h3>
+                    <p class="card-text">
+                      TTL değeri, TCP pencere boyutu ve bayrak yanıtlarındaki farkları analiz ederek hedef sistemin çekirdek ve sürümünü tahmin eder.
+                    </p>
+                  </article>
+
+                  <div class="timing-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <span class="eyebrow" style="margin:0;">ZAMANLAMA ŞABLONLARI (-T0 – -T5)</span>
+                      <span class="mono" style="font-size:11.5px; color:var(--accent-tech); font-weight:700;">T3 / T4 Dengeli</span>
+                    </div>
+                    <div class="timing-scale">
+                      <div class="t-slot"><div class="t-slot-code">-T0</div><div class="t-slot-name">Paranoid</div></div>
+                      <div class="t-slot"><div class="t-slot-code">-T1</div><div class="t-slot-name">Sneaky</div></div>
+                      <div class="t-slot"><div class="t-slot-code">-T2</div><div class="t-slot-name">Polite</div></div>
+                      <div class="t-slot t-slot--sweet"><div class="t-slot-code">-T3</div><div class="t-slot-name">Normal</div></div>
+                      <div class="t-slot t-slot--sweet"><div class="t-slot-code">-T4</div><div class="t-slot-name">Aggressive</div></div>
+                      <div class="t-slot"><div class="t-slot-code">-T5</div><div class="t-slot-name">Insane</div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="iso-stack-panel">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                    <div>
+                      <span class="eyebrow">AGRESİF TARAMA BİLEŞİMİ</span>
+                      <h3 class="card-title" style="margin-bottom:0;">Tek Bayrakla 4 Katman: <code class="inline-code">-A</code></h3>
+                    </div>
+                    <button type="button" class="iso-explode-btn" id="btn-explode-a" aria-pressed="false">
+                      3D Katmanları Aç
+                    </button>
+                  </div>
+
+                  <div class="iso-stage" aria-label="Agresif Tarama 3D Katman Diyagramı">
+                    <div class="iso-stack" id="iso-stack-a">
+                      <div class="iso-layer">
+                        <div class="iso-layer-flag">-O</div>
+                        <div>
+                          <div class="iso-layer-title">İşletim Sistemi Tespiti</div>
+                          <div class="iso-layer-sub">TCP/IP yığını parmak izi analizi</div>
+                        </div>
+                      </div>
+                      <div class="iso-layer">
+                        <div class="iso-layer-flag">-sV</div>
+                        <div>
+                          <div class="iso-layer-title">Servis &amp; Sürüm Tespiti</div>
+                          <div class="iso-layer-sub">Uygulama protokolü ve versiyon eşleştirme</div>
+                        </div>
+                      </div>
+                      <div class="iso-layer">
+                        <div class="iso-layer-flag">-sC</div>
+                        <div>
+                          <div class="iso-layer-title">Varsayılan NSE Betikleri</div>
+                          <div class="iso-layer-sub"><code class="inline-code">default</code> kategorisi otomatik keşif</div>
+                        </div>
+                      </div>
+                      <div class="iso-layer">
+                        <div class="iso-layer-flag">--traceroute</div>
+                        <div>
+                          <div class="iso-layer-title">Ağ Yolu İzleme</div>
+                          <div class="iso-layer-sub">Hedefe ulaşan yönlendirici sıçramaları</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="card-text" style="font-size:13.5px;">
+                    <strong>İpucu:</strong> <code class="inline-code">-A</code> çok ayrıntılıdır ancak güvenlik sistemlerince hızla fark edilir; yalnızca izinli testlerde kullanılır.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SLAYT 07 — NSE (NMAP SCRIPTING ENGINE)
+               ================================================================ -->
+          <section
+            class="slide"
+            data-slide="7"
+            data-title="NSE: Nmap Scripting Engine"
+            data-duration="~0 dk 45 sn"
+            aria-label="Slayt 7: Nmap Scripting Engine"
+          >
+            <div class="slide-progress-line" style="width: 53.8%"></div>
+            <header class="slide-top">
+              <div class="slide-top-left">
+                <span class="slide-index-badge">07 / 13</span>
+                <span class="slide-top-sep" aria-hidden="true"></span>
+                <span>KRİTER 2 · TEMEL ÖZELLİKLER (4/5)</span>
+              </div>
+              <div class="slide-top-right">3D LUA ÇEKİRDEĞİ &amp; YÖRÜNGELER</div>
+            </header>
+
+            <div class="slide-head">
+              <h2 class="slide-title">NSE: <em>Nmap Scripting Engine</em></h2>
+              <p class="slide-lead">
+                Lua tabanlı betik motoru, Nmap'i basit bir port tarayıcıdan kapsamlı bir keşif ve zafiyet denetim aracına dönüştürür.
+              </p>
+            </div>
+
+            <div class="slide-body">
+              <div class="s7-grid">
+                <div class="s7-left">
+                  <div class="nse-metrics">
+                    <div class="metric-tile">
+                      <div class="metric-big">600+</div>
+                      <div class="metric-label">Hazır <code class="inline-code">.nse</code> Betiği</div>
+                    </div>
+                    <div class="metric-tile">
+                      <div class="metric-big metric-big--tech">15</div>
+                      <div class="metric-label">Resmi NSE Kategorisi</div>
+                    </div>
+                  </div>
+
+                  <div class="nse-3d-viewport" aria-label="3D Lua Çekirdeği ve Risk Yörüngeleri">
+                    <canvas id="canvas-nse-3d" width="510" height="258"></canvas>
+                    <div class="canvas-hud">
+                      <span>3D LUA MOTORU · <strong>3 RİSK KATMANI</strong></span>
+                      <span>safe · vuln · intrusive</span>
+                    </div>
+                  </div>
+
+                  <div class="terminal">
+                    <div class="terminal-bar">
+                      <div class="terminal-bar-left">
+                        <span class="term-glyph" aria-hidden="true"></span>
+                        <span>nse-ornek — terminal</span>
+                      </div>
+                      <span>-sC = --script=default</span>
+                    </div>
+                    <div class="terminal-body">
+                      <div><span class="t-prompt">$</span> <span class="t-cmd">nmap</span> <span class="t-flag">-sC</span> <span class="t-target">scanme.nmap.org</span></div>
+                      <div><span class="t-prompt">$</span> <span class="t-cmd">nmap</span> <span class="t-flag">--script=</span><span class="t-warn">"safe and discovery"</span> <span class="t-target">hedef</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="nse-groups">
+                  <div class="nse-group-card" data-tilt-3d>
+                    <div class="nse-group-head">
+                      <span class="nse-group-title">Keşif ve Güvenli Kategoriler</span>
+                      <span class="pill pill--open">Düşük Risk</span>
+                    </div>
+                    <div class="tag-cloud">
+                      <span class="cat-tag cat-tag--safe">default</span>
+                      <span class="cat-tag cat-tag--safe">safe</span>
+                      <span class="cat-tag cat-tag--safe">discovery</span>
+                      <span class="cat-tag cat-tag--safe">version</span>
+                      <span class="cat-tag cat-tag--safe">info</span>
+                      <span class="cat-tag cat-tag--safe">broadcast</span>
+                    </div>
+                    <p class="card-text" style="font-size:13.8px;">
+                      Servisi kesintiye uğratmadan başlık, yapılandırma, paylaşım ve ağ bilgisi toplar.
+                    </p>
+                  </div>
+
+                  <div class="nse-group-card" data-tilt-3d>
+                    <div class="nse-group-head">
+                      <span class="nse-group-title">Zafiyet ve Güvenlik Denetimi</span>
+                      <span class="pill pill--filtered">Kontrollü</span>
+                    </div>
+                    <div class="tag-cloud">
+                      <span class="cat-tag cat-tag--warn">vuln</span>
+                      <span class="cat-tag cat-tag--warn">auth</span>
+                      <span class="cat-tag cat-tag--warn">external</span>
+                      <span class="cat-tag cat-tag--warn">malware</span>
+                    </div>
+                    <p class="card-text" style="font-size:13.8px;">
+                      Bilinen CVE açıklarını, kimlik doğrulama zayıflıklarını ve zararlı yazılım izlerini kontrol eder.
+                    </p>
+                  </div>
+
+                  <div class="nse-group-card" data-tilt-3d>
+                    <div class="nse-group-head">
+                      <span class="nse-group-title">Yüksek Etkili (Yalnızca İzinli Laboratuvar)</span>
+                      <span class="pill pill--closed">Yüksek Risk</span>
+                    </div>
+                    <div class="tag-cloud">
+                      <span class="cat-tag cat-tag--risk">intrusive</span>
+                      <span class="cat-tag cat-tag--risk">brute</span>
+                      <span class="cat-tag cat-tag--risk">exploit</span>
+                      <span class="cat-tag cat-tag--risk">dos</span>
+                      <span class="cat-tag cat-tag--risk">fuzzer</span>
+                    </div>
+                    <p class="card-text" style="font-size:13.8px;">
+                      Yoğun trafik üretir veya hedef servisi kilitleyebilir; açık yazılı onay olmadan çalıştırılmaz.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SLAYT 08 — ZENMAP 3D TOPOLOJİ VE ÇIKTI FORMATLARI
+               ================================================================ -->
+          <section
+            class="slide"
+            data-slide="8"
+            data-title="Zenmap Arayüzü ve Çıktı Formatları"
+            data-duration="~0 dk 45 sn"
+            aria-label="Slayt 8: Zenmap ve Çıktı Formatları"
+          >
+            <div class="slide-progress-line" style="width: 61.5%"></div>
+            <header class="slide-top">
+              <div class="slide-top-left">
+                <span class="slide-index-badge">08 / 13</span>
+                <span class="slide-top-sep" aria-hidden="true"></span>
+                <span>KRİTER 2 &amp; 5 · ZENMAP &amp; ÇIKTILAR</span>
+              </div>
+              <div class="slide-top-right">SÜRÜKLE · DÖNDÜR · TIKLA</div>
+            </header>
+
+            <div class="slide-head">
+              <h2 class="slide-title"><em>Zenmap</em> Grafik Arayüzü ve Çıktı Formatları</h2>
+              <p class="slide-lead">
+                Zenmap taramaları görselleştirip topoloji haritası çizer; standart çıktılar diğer güvenlik araçlarına veri aktarır.
+              </p>
+            </div>
+
+            <div class="slide-body">
+              <div class="s8-grid">
+                <div class="zenmap-panel">
+                  <div class="zenmap-topbar">
+                    <div class="zenmap-title">
+                      <span class="term-glyph term-glyph--sage" aria-hidden="true"></span>
+                      <span>Zenmap · 3D Ağ Topolojisi (Sürükleyip Döndürün)</span>
+                    </div>
+                    <button type="button" class="view-toggle-btn" id="toggle-zenmap-view">
+                      Ekran Görüntüsü
+                    </button>
+                  </div>
+
+                  <div class="zenmap-canvas-wrap" id="zenmap-3d-wrap">
+                    <canvas id="canvas-zenmap-3d" width="640" height="360"></canvas>
+                  </div>
+
+                  <div class="screenshot-slot" id="zenmap-ss-slot">
+                    <img id="zenmap-ss-img" alt="Zenmap gerçek ekran görüntüsü" hidden />
+                    <div class="screenshot-empty" id="zenmap-ss-empty">
+                      <p>Kendi aldığınız Zenmap ekran görüntüsünü bu alana otomatik yüklemek için dosyayı şu konuma ekleyin:</p>
+                      <code>screenshots/zenmap.png</code>
+                    </div>
+                  </div>
+
+                  <div class="zenmap-node-inspector" id="zenmap-inspector">
+                    <span>Seçili Düğüm: <strong id="z-node-name">web-srv-01 (192.168.1.20)</strong></span>
+                    <span id="z-node-ports" class="mono" style="color:#8AC4AE;">80/tcp, 443/tcp open</span>
+                  </div>
+                </div>
+
+                <div class="s8-right">
+                  <div>
+                    <span class="eyebrow">ÇIKTI FORMATLARI VE TOPLU KAYIT</span>
+                    <div class="output-grid">
+                      <div class="output-card" data-tilt-3d>
+                        <div class="output-flag">-oN</div>
+                        <div class="output-name">Normal Çıktı</div>
+                        <p class="output-desc">İnsan gözüyle okunabilir standart terminal raporu.</p>
+                      </div>
+                      <div class="output-card" style="border-color: var(--accent-tech);" data-tilt-3d>
+                        <div class="output-flag" style="color: var(--accent-tech);">-oX</div>
+                        <div class="output-name">XML Çıktısı</div>
+                        <p class="output-desc">Zenmap, HTML rapor ve Metasploit aktarımı için yapısal format.</p>
+                      </div>
+                      <div class="output-card" data-tilt-3d>
+                        <div class="output-flag">-oG</div>
+                        <div class="output-name">Grepable</div>
+                        <p class="output-desc">Tek satırlık düzenle <code class="inline-code">grep</code> / <code class="inline-code">awk</code> ayrıştırması.</p>
+                      </div>
+                      <div class="output-card" data-tilt-3d>
+                        <div class="output-flag">-oA</div>
+                        <div class="output-name">Tümü (All)</div>
+                        <p class="output-desc">Üç formatı tek taban dosya adıyla eşzamanlı kaydeder.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="suite-strip">
+                    <span class="eyebrow eyebrow--tech" style="margin-bottom:0;">NMAP PAKETİNDEKİ YARDIMCI ARAÇLAR</span>
+                    <div class="suite-items">
+                      <div class="suite-chip">
+                        <strong>Ncat</strong>
+                        <span>TCP/UDP veri aktarımı</span>
+                      </div>
+                      <div class="suite-chip">
+                        <strong>Ndiff</strong>
+                        <span>Tarama farkı analizi</span>
+                      </div>
+                      <div class="suite-chip">
+                        <strong>Nping</strong>
+                        <span>Özel paket üretimi</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SLAYT 09 — KULLANIM ALANLARI (2+3 BENTO)
+               ================================================================ -->
+          <section
+            class="slide"
+            data-slide="9"
+            data-title="Nmap'in Başlıca Kullanım Alanları"
+            data-duration="~0 dk 40 sn"
+            aria-label="Slayt 9: Kullanım Alanları"
+          >
+            <div class="slide-progress-line" style="width: 69.2%"></div>
+            <header class="slide-top">
+              <div class="slide-top-left">
+                <span class="slide-index-badge">09 / 13</span>
+                <span class="slide-top-sep" aria-hidden="true"></span>
+                <span>KRİTER 3 · KULLANIM ALANLARI</span>
+              </div>
+              <div class="slide-top-right">5 OPERASYONEL SAHA</div>
+            </header>
+
+            <div class="slide-head">
+              <h2 class="slide-title">Nmap'in <em>Başlıca Kullanım</em> Alanları</h2>
+              <p class="slide-lead">
+                Hem savunma (Blue Team) hem de saldırı simülasyonu (Red Team / pentest) ekipleri tarafından kullanılır.
+              </p>
+            </div>
+
+            <div class="slide-body">
+              <div class="bento-wrap">
+                <div class="bento-row-top">
+                  <article class="domain-card domain-card--featured" data-tilt-3d>
+                    <div>
+                      <div class="domain-num">01 · BİRİNCİL ODAK</div>
+                      <h3>Web Güvenliği ve Sızma Testleri</h3>
+                      <p>Saldırı yüzeyini haritalar; standart dışı HTTP/HTTPS portlarını, gizli panelleri ve zayıf TLS yapılandırmalarını ortaya çıkarır.</p>
+                    </div>
+                    <div class="domain-foot">Çıktı: -sV · http-* NSE · ssl-enum-ciphers</div>
+                  </article>
+
+                  <article class="domain-card" data-tilt-3d>
+                    <div>
+                      <div class="domain-num">02 · SAVUNMA &amp; UYUM</div>
+                      <h3>Kurumsal Güvenlik Denetimi</h3>
+                      <p>İzinsiz açılan portları ve güncellenmemiş yazılım sürümlerini düzenli aralıklarla raporlar.</p>
+                    </div>
+                    <div class="domain-foot">Çıktı: -oX XML · Ndiff karşılaştırma</div>
+                  </article>
+                </div>
+
+                <div class="bento-row-bot">
+                  <article class="domain-card" data-tilt-3d>
+                    <div>
+                      <div class="domain-num">03 · VARLIK YÖNETİMİ</div>
+                      <h3>Ağ Envanteri</h3>
+                      <p>Sunucu, ağ geçidi, yazıcı ve bağlı IoT cihazlarının güncel haritasını çıkarır.</p>
+                    </div>
+                    <div class="domain-foot">Çıktı: -sn · alt ağ envanteri</div>
+                  </article>
+
+                  <article class="domain-card" data-tilt-3d>
+                    <div>
+                      <div class="domain-num">04 · OPERASYON</div>
+                      <h3>Sistem Yönetimi</h3>
+                      <p>Bakım sonrası servis erişilebilirliğini ve çalışma süresini hızlıca doğrular.</p>
+                    </div>
+                    <div class="domain-foot">Çıktı: -p · servis kontrolü</div>
+                  </article>
+
+                  <article class="domain-card" data-tilt-3d>
+                    <div>
+                      <div class="domain-num">05 · KURAL DOĞRULAMA</div>
+                      <h3>Güvenlik Duvarı &amp; IDS Testi</h3>
+                      <p>Firewall filtreleme politikalarını ve izinsiz giriş tespit alarmlarını sınar.</p>
+                    </div>
+                    <div class="domain-foot">Çıktı: -sA · filtered/unfiltered</div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SLAYT 10 — SOMUT KULLANIM ÖRNEKLERİ (TEMEL KOMUT REÇETELERİ)
+               ================================================================ -->
+          <section
+            class="slide"
+            data-slide="10"
+            data-title="Somut Kullanım Örnekleri: Temel Komutlar"
+            data-duration="~0 dk 45 sn"
+            aria-label="Slayt 10: Temel Komut Örnekleri"
+          >
+            <div class="slide-progress-line" style="width: 76.9%"></div>
+            <header class="slide-top">
+              <div class="slide-top-left">
+                <span class="slide-index-badge">10 / 13</span>
+                <span class="slide-top-sep" aria-hidden="true"></span>
+                <span>KRİTER 4 · SOMUT ÖRNEKLER (1/2)</span>
+              </div>
+              <div class="slide-top-right">KOMUT SÖZDİZİMİ ANATOMİSİ</div>
+            </header>
+
+            <div class="slide-head">
+              <h2 class="slide-title">Somut Kullanım Örnekleri: <em>Temel Komutlar</em></h2>
+              <p class="slide-lead">
+                Günlük sistem yönetimi ve sızma testi keşif adımında en sık başvurulan üç temel Nmap komutu.
+              </p>
+            </div>
+
+            <div class="slide-body">
+              <div class="recipe-stack">
+                <article class="recipe-card" data-tilt-3d>
+                  <div class="recipe-meta">
+                    <span class="eyebrow eyebrow--tech">SENARYO 01</span>
+                    <h3>Yerel Ağ Cihaz Keşfi</h3>
+                    <p>Laboratuvar alt ağındaki tüm canlı cihazları port taramadan bulur.</p>
+                  </div>
+                  <div class="recipe-code-col">
+                    <div class="recipe-cmd-line">
+                      <span class="t-prompt">$</span> <span class="t-cmd">nmap</span> <span class="t-flag">-sn</span> <span class="t-target">192.168.1.0/24</span>
+                    </div>
+                    <div class="anatomy-row">
+                      <span class="anatomy-chip"><code>-sn</code>Port taramasız canlılık keşfi</span>
+                      <span class="anatomy-chip"><code>192.168.1.0/24</code>254 IP'lik yerel test alt ağı</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="recipe-card" data-tilt-3d>
+                  <div class="recipe-meta">
+                    <span class="eyebrow">SENARYO 02</span>
+                    <h3>Hedefli Servis Taraması</h3>
+                    <p>Kritik SSH ve web portlarında çalışan servis sürümlerini tespit eder.</p>
+                  </div>
+                  <div class="recipe-code-col">
+                    <div class="recipe-cmd-line">
+                      <span class="t-prompt">$</span> <span class="t-cmd">sudo nmap</span> <span class="t-flag">-sS -sV -p 22,80,443</span> <span class="t-target">scanme.nmap.org</span>
+                    </div>
+                    <div class="anatomy-row">
+                      <span class="anatomy-chip"><code>-sS</code>TCP SYN yarım açık tarama</span>
+                      <span class="anatomy-chip"><code>-sV</code>Servis sürüm tespiti</span>
+                      <span class="anatomy-chip"><code>-p 22,80,443</code>Yalnızca seçili portlar</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="recipe-card" data-tilt-3d>
+                  <div class="recipe-meta">
+                    <span class="eyebrow">SENARYO 03</span>
+                    <h3>Agresif Tarama &amp; Rapor</h3>
+                    <p>OS, sürüm, varsayılan betik ve yol izini üç formatta kaydeder.</p>
+                  </div>
+                  <div class="recipe-code-col">
+                    <div class="recipe-cmd-line">
+                      <span class="t-prompt">$</span> <span class="t-cmd">sudo nmap</span> <span class="t-flag">-A -T4 -oA rapor</span> <span class="t-target">scanme.nmap.org</span>
+                    </div>
+                    <div class="anatomy-row">
+                      <span class="anatomy-chip"><code>-A</code>-O + -sV + -sC + --traceroute</span>
+                      <span class="anatomy-chip"><code>-T4</code>Hızlı ve dengeli zamanlama</span>
+                      <span class="anatomy-chip"><code>-oA rapor</code>.nmap, .xml ve .gnmap kayıt</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SLAYT 11 — WEB GÜVENLİĞİ & SIZMA TESTİ NSE ÖRNEKLERİ
+               ================================================================ -->
+          <section
+            class="slide"
+            data-slide="11"
+            data-title="Web Güvenliği & Sızma Testi NSE Örnekleri"
+            data-duration="~0 dk 50 sn"
+            aria-label="Slayt 11: Web Güvenliği NSE Örnekleri"
+          >
+            <div class="slide-progress-line" style="width: 84.6%"></div>
+            <header class="slide-top">
+              <div class="slide-top-left">
+                <span class="slide-index-badge">11 / 13</span>
+                <span class="slide-top-sep" aria-hidden="true"></span>
+                <span>KRİTER 4 · WEB GÜVENLİĞİ SENARYOLARI (2/2)</span>
+              </div>
+              <div class="slide-top-right">HTTP &amp; TLS DENETİMİ</div>
+            </header>
+
+            <div class="slide-head">
+              <h2 class="slide-title">Web Güvenliği &amp; Sızma Testi <em>NSE Örnekleri</em></h2>
+              <p class="slide-lead">
+                Web sunucularında başlık, dizin, izinli metot ve şifreleme zayıflıkları tek bir Nmap komutuyla taranabilir.
+              </p>
+            </div>
+
+            <div class="slide-body">
+              <div class="s11-layout">
+                <div class="s11-top-band">
+                  <div class="terminal">
+                    <div class="terminal-bar">
+                      <div class="terminal-bar-left">
+                        <span class="term-glyph term-glyph--sage" aria-hidden="true"></span>
+                        <span>web-recon — kombine NSE taraması</span>
+                      </div>
+                      <span>HTTP (80) &amp; HTTPS (443)</span>
+                    </div>
+                    <div class="terminal-body" style="padding:11px 16px; font-size:13.4px; line-height:1.5;">
+                      <span class="t-prompt">$</span> <span class="t-cmd">nmap</span> <span class="t-flag">-p 80,443 -sV --script</span>
+                      <span class="t-warn">http-title,http-headers,http-methods,http-enum,ssl-enum-ciphers</span>
+                      <span class="t-target">192.168.1.20</span>
+                    </div>
+                  </div>
+
+                  <div class="web-3d-box" aria-label="3D İzometrik HTTP ve TLS Katman Tarayıcısı">
+                    <canvas id="canvas-web-3d" width="430" height="114"></canvas>
+                  </div>
+                </div>
+
+                <table class="web-script-table" aria-label="Web Güvenliği NSE Betikleri">
+                  <thead>
+                    <tr>
+                      <th>NSE Betiği</th>
+                      <th>Resmi Kategori</th>
+                      <th>Ne Tespit Eder?</th>
+                      <th>Web Pentest Katkısı</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-web-layer="0">
+                      <td class="script-name">http-title</td>
+                      <td><span class="pill pill--open">default, safe</span></td>
+                      <td>Web sayfasının <code class="inline-code">&lt;title&gt;</code> başlığını okur.</td>
+                      <td>Yönetim paneli veya uygulama türünü anında tanıma.</td>
+                    </tr>
+                    <tr data-web-layer="1">
+                      <td class="script-name">http-headers</td>
+                      <td><span class="pill pill--open">discovery, safe</span></td>
+                      <td>HTTP yanıt başlıklarını listeler.</td>
+                      <td><code class="inline-code">Server</code> sızıntısı, eksik <code class="inline-code">CSP</code> / <code class="inline-code">HSTS</code> kontrolü.</td>
+                    </tr>
+                    <tr data-web-layer="2">
+                      <td class="script-name">http-methods</td>
+                      <td><span class="pill pill--open">default, safe</span></td>
+                      <td>Desteklenen HTTP metotlarını yoklar.</td>
+                      <td>Riskli <code class="inline-code">PUT</code>, <code class="inline-code">DELETE</code>, <code class="inline-code">TRACE</code> izinlerini yakalama.</td>
+                    </tr>
+                    <tr data-web-layer="3">
+                      <td class="script-name">http-enum</td>
+                      <td><span class="pill pill--filtered">discovery, intrusive, vuln</span></td>
+                      <td>Bilinen uygulama dizin ve dosyalarını arar.</td>
+                      <td>Burp Suite / ZAP testine girecek gizli yolları bulma.</td>
+                    </tr>
+                    <tr data-web-layer="4">
+                      <td class="script-name">ssl-enum-ciphers</td>
+                      <td><span class="pill pill--filtered">discovery, intrusive</span></td>
+                      <td>TLS/SSL protokol ve şifrelerini A–F puanlar.</td>
+                      <td>Zayıf şifreleme takımı ve eski TLS sürümlerini tespit.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SLAYT 12 — UYGULAMALI ÇIKTI ANALİZİ (KOYU ESPRESSO + 4 ADIM)
+               ================================================================ -->
+          <section
+            class="slide slide--dark"
+            data-slide="12"
+            data-title="Uygulamalı Çıktı Analizi: scanme.nmap.org"
+            data-duration="~0 dk 55 sn"
+            aria-label="Slayt 12: scanme.nmap.org Terminal Çıktısı Analizi"
+          >
+            <div class="slide-progress-line" style="width: 92.3%"></div>
+            <header class="slide-top">
+              <div class="slide-top-left">
+                <span class="slide-index-badge">12 / 13</span>
+                <span class="slide-top-sep" aria-hidden="true"></span>
+                <span>KRİTER 5 · UYGULAMALI ÇIKTI ANALİZİ</span>
+              </div>
+              <div class="slide-top-right">1–4 TUŞLARIYLA SATIR VURGULA</div>
+            </header>
+
+            <div class="slide-head">
+              <h2 class="slide-title">Terminal Çıktısı Nasıl Okunur? <em>scanme.nmap.org</em></h2>
+              <p class="slide-lead">
+                Nmap projesinin yasal test sunucusu üzerinde alınan <code class="inline-code">-sT -sV -sC</code> çıktısının dört adımlı incelemesi.
+              </p>
+            </div>
+
+            <div class="slide-body">
+              <div class="s12-grid">
+                <div class="analysis-terminal">
+                  <div class="zenmap-topbar">
+                    <div class="zenmap-title">
+                      <span class="term-glyph" aria-hidden="true"></span>
+                      <span>nmap@lab ~ — scanme.nmap.org</span>
+                    </div>
+                    <button type="button" class="view-toggle-btn" id="toggle-term-view">
+                      Ekran Görüntüsü
+                    </button>
+                  </div>
+
+                  <div class="analysis-lines has-focus" id="analysis-lines">
+<div class="term-line" data-step="0"><span class="t-prompt">$</span> <span class="t-cmd">nmap</span> <span class="t-flag">-sT -sV -sC</span> <span class="t-target">scanme.nmap.org</span></div>
+<div class="term-line" data-step="0"><span class="t-comment">Starting Nmap 7.99 ( https://nmap.org )</span></div>
+<div class="term-line is-lit" data-step="1">Nmap scan report for <span class="t-target">scanme.nmap.org (45.33.32.156)</span></div>
+<div class="term-line is-lit" data-step="1">Host is up <span class="t-warn">(0.045s latency)</span>.</div>
+<div class="term-line" data-step="2"><span class="t-comment">Not shown: 996 closed tcp ports (conn-refused)</span></div>
+<div class="term-line" data-step="3"><span class="t-flag">PORT      STATE SERVICE    VERSION</span></div>
+<div class="term-line" data-step="3">22/tcp    <span class="t-open">open</span>  ssh        OpenSSH 6.6.1p1 Ubuntu (protocol 2.0)</div>
+<div class="term-line" data-step="3">80/tcp    <span class="t-open">open</span>  http       Apache httpd 2.4.7 ((Ubuntu))</div>
+<div class="term-line" data-step="4">|_http-server-header: <span class="t-warn">Apache/2.4.7 (Ubuntu)</span></div>
+<div class="term-line" data-step="4">|_http-title: <span class="t-target">Go ahead and ScanMe!</span></div>
+<div class="term-line" data-step="3">9929/tcp  <span class="t-open">open</span>  nping-echo Nping echo</div>
+<div class="term-line" data-step="3">31337/tcp <span class="t-open">open</span>  tcpwrapped</div>
+<div class="term-line" data-step="0"><span class="t-comment">Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel</span></div>
+<div class="term-line" data-step="0"><span class="t-comment">Nmap done: 1 IP address (1 host up) scanned in 9.42 seconds</span></div>
+                  </div>
+
+                  <div class="screenshot-slot" id="term-ss-slot">
+                    <img id="term-ss-img" alt="scanme.nmap.org gerçek terminal ekran görüntüsü" hidden />
+                    <div class="screenshot-empty" id="term-ss-empty">
+                      <p>Kendi terminalinizden aldığınız çıktıyı bu alana otomatik yüklemek için dosyayı şu konuma ekleyin:</p>
+                      <code>screenshots/scanme-output.png</code>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="s12-right">
+                  <div class="scanme-3d-box" aria-label="3D Hedef Port Radarı (1–4 Adımlarıyla Senkron)">
+                    <canvas id="canvas-scanme-3d" width="380" height="126"></canvas>
+                  </div>
+
+                  <div class="step-cards" role="tablist" aria-label="Çıktı Okuma Adımları">
+                  <button type="button" class="step-card is-active" data-highlight-step="1" role="tab" aria-selected="true">
+                    <div class="step-card-head">
+                      <h3>1. Hedef ve Gecikme</h3>
+                      <span class="step-card-num">TUŞ 1</span>
+                    </div>
+                    <p>DNS adresi <code class="inline-code">45.33.32.156</code> IP'sine çözülür ve hedefin canlı olduğu doğrulanır.</p>
+                  </button>
+
+                  <button type="button" class="step-card" data-highlight-step="2" role="tab" aria-selected="false">
+                    <div class="step-card-head">
+                      <h3>2. Kapalı Port Özeti</h3>
+                      <span class="step-card-num">TUŞ 2</span>
+                    </div>
+                    <p>Varsayılan en yaygın 1000 TCP porttan 996'sının kapalı olduğu özetlenir.</p>
+                  </button>
+
+                  <button type="button" class="step-card" data-highlight-step="3" role="tab" aria-selected="false">
+                    <div class="step-card-head">
+                      <h3>3. Açık Servis &amp; Sürüm</h3>
+                      <span class="step-card-num">TUŞ 3</span>
+                    </div>
+                    <p><code class="inline-code">-sV</code> ile SSH, Apache HTTP, Nping test portu ve sürümleri tespit edilir.</p>
+                  </button>
+
+                  <button type="button" class="step-card" data-highlight-step="4" role="tab" aria-selected="false">
+                    <div class="step-card-head">
+                      <h3>4. NSE Web Bulgusu</h3>
+                      <span class="step-card-num">TUŞ 4</span>
+                    </div>
+                    <p><code class="inline-code">-sC</code> betikleri sunucu başlığını ve sayfa adını tarayıcı açmadan çıkarır.</p>
+                  </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SLAYT 13 — ETİK, YASAL SINIRLAR VE KAPANIŞ ÖZETİ
+               ================================================================ -->
+          <section
+            class="slide"
+            data-slide="13"
+            data-title="Etik, Yasal Sınırlar ve Özet"
+            data-duration="~0 dk 40 sn"
+            aria-label="Slayt 13: Etik Çerçeve ve Kapanış"
+          >
+            <div class="slide-progress-line" style="width: 100%"></div>
+            <header class="slide-top">
+              <div class="slide-top-left">
+                <span class="slide-index-badge">13 / 13</span>
+                <span class="slide-top-sep" aria-hidden="true"></span>
+                <span>ETİK ÇERÇEVE &amp; KAPANIŞ</span>
+              </div>
+              <div class="slide-top-right">SORUMLU GÜVENLİK TESTİ</div>
+            </header>
+
+            <div class="slide-head">
+              <h2 class="slide-title">Etik, Yasal Sınırlar ve <em>Temel Çıkarımlar</em></h2>
+              <p class="slide-lead">
+                Nmap güçlü bir keşif aracıdır; profesyonel siber güvenlikte teknik bilgi kadar yasal sınırları gözetmek de esastır.
+              </p>
+            </div>
+
+            <div class="slide-body">
+              <div class="s13-grid">
+                <div class="ethics-panel">
+                  <article class="rule-box rule-box--allow" data-tilt-3d>
+                    <h3>İzinli ve Güvenli Test Sınırları</h3>
+                    <ul class="rule-list">
+                      <li>Yalnızca kendi yerel ağınız veya sanal laboratuvar ortamınız.</li>
+                      <li>Kurumsal denetimlerde açık, kapsamı tanımlı <strong>yazılı izin</strong>.</li>
+                      <li>Yasal deneme hedefi: <code class="inline-code">scanme.nmap.org</code> (günde birkaç standart tarama ile sınırlı).</li>
+                    </ul>
+                  </article>
+
+                  <article class="rule-box rule-box--deny" data-tilt-3d>
+                    <h3>Yasak ve Riskli Kullanımlar</h3>
+                    <ul class="rule-list">
+                      <li>İzinsiz üçüncü taraf taramaları hukuki sorumluluk ve ISS hesap kısıtı doğurur.</li>
+                      <li><code class="inline-code">scanme.nmap.org</code> üzerinde exploit, brute-force veya DoS testi yasaktır.</li>
+                      <li>Agresif taramalar eski sistemlerde kesintiye yol açabilir.</li>
+                    </ul>
+                  </article>
+
+                  <div class="ethics-note">
+                    <span class="mono" style="color:var(--accent-primary); font-weight:700;">ETİK İLKE ·</span>
+                    Her tarama öncesinde hedef kapsamını yazılı olarak teyit etmek, profesyonel güvenlik testinin ilk kuralıdır.
+                  </div>
+                </div>
+
+                <div class="takeaways-panel">
+                  <div class="takeaway-list">
+                    <div class="takeaway-item" data-tilt-3d>
+                      <span class="takeaway-idx">01</span>
+                      <p><strong>İlk Halka:</strong> Nmap, sızma testinin keşif aşamasını kurar ve diğer web araçlarına hedef haritası sağlar.</p>
+                    </div>
+                    <div class="takeaway-item" data-tilt-3d>
+                      <span class="takeaway-idx">02</span>
+                      <p><strong>Esnek Derinlik:</strong> <code class="inline-code">-sn</code> ile hızlı keşiften <code class="inline-code">-sV</code> ve 600+ NSE betiğine kadar ölçeklenir.</p>
+                    </div>
+                    <div class="takeaway-item" data-tilt-3d>
+                      <span class="takeaway-idx">03</span>
+                      <p><strong>Raporlanabilir Çıktı:</strong> Zenmap görselleştirmesi ve <code class="inline-code">-oX</code> XML çıktısıyla ekip iş akışına bağlanır.</p>
+                    </div>
+                  </div>
+
+                  <div class="closing-banner">
+                    <div>
+                      <h3>Dinlediğiniz İçin Teşekkürler</h3>
+                      <span>Atakan Albayrak · 24 Aralık · Web Güvenliği ve Sızma Testi</span>
+                    </div>
+                    <div class="closing-ref">
+                      <div>Kaynak: nmap.org</div>
+                      <div>Nmap Network Scanning</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- Yalnızca minimal sade geçiş kontrolü (üzerine gelince belirginleşir) -->
+    <nav class="minimal-nav" aria-label="Slayt Geçişi">
+      <button type="button" class="mini-btn" id="btn-prev" aria-label="Önceki Slayt">←</button>
+      <span class="mini-counter" id="dock-counter" aria-live="polite">01 / 13</span>
+      <button type="button" class="mini-btn" id="btn-next" aria-label="Sonraki Slayt">→</button>
+      <button type="button" class="mini-btn" id="btn-fullscreen" aria-label="Tam Ekran" title="Tam Ekran (F)">⛶</button>
+    </nav>
+  </div>
+
+  <div class="sr-only" id="live-announcer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="scripts/scene3d.js"></script>
+  <script src="scripts/deck.js"></script>
+</body>
+</html>
