@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#1C130E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Nmap Konuşmacı Notları — Atakan Albayrak</title>
@@ -31,7 +31,9 @@
       --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
       --font-serif: Georgia, 'Times New Roman', serif;
       --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-      --read-size: 16px;
+      --read-size: 14.5px;
+      --read-lh: 1.44;
+      --para-gap: 8px;
     }
 
     [data-theme="light"] {
@@ -75,6 +77,7 @@
       font-family: inherit;
       color: inherit;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     :focus-visible {
@@ -91,12 +94,13 @@
       margin: 0 auto;
       background: var(--bg);
       position: relative;
+      overflow: hidden;
     }
 
     /* --- İlerleme Çizgisi --- */
     .progress-rail {
       width: 100%;
-      height: 4px;
+      height: 3px;
       background: var(--surface-elevated);
       flex-shrink: 0;
     }
@@ -113,8 +117,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      gap: 6px;
+      padding: calc(6px + env(safe-area-inset-top)) 10px 6px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
@@ -123,33 +127,33 @@
     .top-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       min-width: 0;
     }
 
     .slide-pill {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--accent);
       background: var(--accent-soft);
       border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 6px 10px;
+      border-radius: 7px;
+      padding: 4px 8px;
       white-space: nowrap;
     }
 
     .timer-btn {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--tech);
       background: var(--tech-soft);
       border: 1px solid rgba(116, 180, 158, 0.32);
-      border-radius: 8px;
-      padding: 6px 10px;
+      border-radius: 7px;
+      padding: 4px 8px;
       white-space: nowrap;
     }
 
@@ -161,17 +165,17 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .icon-btn {
-      min-width: 38px;
-      height: 36px;
-      padding: 0 9px;
+      min-width: 34px;
+      height: 32px;
+      padding: 0 7px;
       background: var(--surface-elevated);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
+      border-radius: 7px;
+      font-size: 12px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -187,9 +191,11 @@
     .reader {
       flex: 1;
       min-height: 0;
+      display: flex;
+      flex-direction: column;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 14px 14px 22px;
+      padding: 8px 12px 8px;
       touch-action: pan-y;
     }
 
@@ -197,11 +203,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 4px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
+      flex-shrink: 0;
     }
 
     .dur-badge {
@@ -211,78 +218,82 @@
 
     .slide-heading {
       font-family: var(--font-serif);
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.2;
       color: var(--text);
-      margin-bottom: 8px;
+      margin-bottom: 5px;
+      flex-shrink: 0;
     }
 
     .anchor-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: 4px;
+      margin-bottom: 7px;
+      flex-shrink: 0;
     }
 
     .anchor-chip {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 600;
       color: var(--text-secondary);
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 3px 7px;
-      border-radius: 6px;
+      padding: 2px 6px;
+      border-radius: 5px;
     }
 
     .cue-box {
       background: var(--tech-soft);
       border: 1px solid rgba(116, 180, 158, 0.35);
-      border-left: 4px solid var(--tech);
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
-      line-height: 1.45;
+      border-left: 3px solid var(--tech);
+      border-radius: 7px;
+      padding: 5px 8px;
+      margin-bottom: 7px;
+      font-size: 11.5px;
+      line-height: 1.32;
       color: var(--text);
+      flex-shrink: 0;
     }
 
     .cue-box strong {
       color: var(--tech);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      display: block;
-      margin-bottom: 2px;
+      display: inline;
+      margin-right: 5px;
     }
 
     .speech-body {
       font-size: var(--read-size);
-      line-height: 1.6;
+      line-height: var(--read-lh);
       color: var(--text);
       letter-spacing: 0.005em;
+      margin-bottom: 8px;
     }
 
     .speech-body p + p {
-      margin-top: 12px;
+      margin-top: var(--para-gap);
     }
 
     .speech-body p.is-transition {
-      padding-top: 12px;
+      padding-top: var(--para-gap);
       border-top: 1px dashed var(--border);
     }
 
     .pron {
       font-family: var(--font-mono);
-      font-size: 0.74em;
+      font-size: 0.76em;
       font-style: italic;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 1px 5px;
+      padding: 0 4px;
       border-radius: 4px;
-      margin: 0 2px;
+      margin: 0 1px;
       white-space: nowrap;
       vertical-align: baseline;
     }
@@ -292,28 +303,29 @@
     }
 
     .next-card {
-      margin-top: 22px;
-      padding: 12px 14px;
+      margin-top: auto;
+      padding: 7px 10px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .next-label {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 9.5px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .next-title {
-      font-size: 14.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--tech);
     }
@@ -322,24 +334,24 @@
     .bottom-nav {
       display: grid;
       grid-template-columns: 1fr auto 1.35fr;
-      gap: 10px;
-      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+      gap: 8px;
+      padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
       background: var(--surface);
       border-top: 1px solid var(--border);
       flex-shrink: 0;
     }
 
     .nav-btn {
-      min-height: 54px;
-      border-radius: 12px;
+      min-height: 44px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-elevated);
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       transition: transform 100ms ease, opacity 140ms ease;
     }
 
@@ -354,8 +366,8 @@
     }
 
     .nav-btn--list {
-      padding: 0 14px;
-      font-size: 13.5px;
+      padding: 0 12px;
+      font-size: 12.5px;
       font-family: var(--font-mono);
     }
 
@@ -1000,6 +1012,7 @@
       </div>
 
       <div class="top-actions">
+        <button type="button" class="icon-btn is-active" id="btn-autofit" aria-label="Tek Ekrana Otomatik Sığdır">Oto</button>
         <button type="button" class="icon-btn" id="btn-font-dec" aria-label="Yazıyı Küçült">A−</button>
         <button type="button" class="icon-btn" id="btn-font-inc" aria-label="Yazıyı Büyüt">A+</button>
         <button type="button" class="icon-btn" id="btn-theme" aria-label="Tema Değiştir">☀️</button>
@@ -1536,12 +1549,14 @@
       let timerSec = 0;
       let timerId = null;
       let wakeLock = null;
+      let autoFit = true;
 
       function currentSlides() { return PACKS[mode]; }
 
       const elProgress = document.getElementById('progress-fill');
       const elTopJump = document.getElementById('btn-top-jump');
       const elTimer = document.getElementById('btn-timer');
+      const elAutoFit = document.getElementById('btn-autofit');
       const elFontDec = document.getElementById('btn-font-dec');
       const elFontInc = document.getElementById('btn-font-inc');
       const elTheme = document.getElementById('btn-theme');
@@ -1583,6 +1598,7 @@
         try {
           window.localStorage.setItem('nmap_speaker_slide', String(idx));
           window.localStorage.setItem('nmap_speaker_font', String(fontSize));
+          window.localStorage.setItem('nmap_speaker_autofit', autoFit ? 'on' : 'off');
           window.localStorage.setItem('nmap_speaker_theme', theme);
           window.localStorage.setItem('nmap_speaker_mode', mode);
           window.localStorage.setItem('nmap_speaker_pron', showPron);
@@ -1598,7 +1614,9 @@
           const savedSlide = Number(window.localStorage.getItem('nmap_speaker_slide'));
           if (!Number.isNaN(savedSlide) && savedSlide >= 0 && savedSlide < currentSlides().length) idx = savedSlide;
           const savedFont = Number(window.localStorage.getItem('nmap_speaker_font'));
-          if (!Number.isNaN(savedFont) && savedFont >= 13 && savedFont <= 24) fontSize = savedFont;
+          if (!Number.isNaN(savedFont) && savedFont >= 10 && savedFont <= 24) fontSize = savedFont;
+          const savedAutoFit = window.localStorage.getItem('nmap_speaker_autofit');
+          if (savedAutoFit === 'off') autoFit = false;
           const savedTheme = window.localStorage.getItem('nmap_speaker_theme');
           if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
         } catch (err) { /* yoksay */ }
@@ -1623,8 +1641,51 @@
         elDrawerHeading.textContent = 'Slayt Listesi (13 Slayt · ' + label + ')';
       }
 
+      function applyAutoFitUI() {
+        elAutoFit.classList.toggle('is-active', autoFit);
+      }
+
+      function applyFontMetrics(size) {
+        const t = Math.max(0, Math.min(1, (size - 10.5) / (18.5 - 10.5)));
+        const lh = (1.30 + t * 0.22).toFixed(2);
+        const gap = Math.round(5 + t * 5);
+        document.documentElement.style.setProperty('--read-size', size.toFixed(2) + 'px');
+        document.documentElement.style.setProperty('--read-lh', lh);
+        document.documentElement.style.setProperty('--para-gap', gap + 'px');
+      }
+
+      function fitSlideToScreen() {
+        if (!autoFit) {
+          applyFontMetrics(fontSize);
+          return;
+        }
+        const availH = elReader.clientHeight;
+        if (!availH || availH < 120) return;
+
+        let lo = 10.5;
+        let hi = 18.5;
+        let best = lo;
+
+        for (let step = 0; step < 10; step++) {
+          const mid = (lo + hi) / 2;
+          applyFontMetrics(mid);
+          if (elReader.scrollHeight <= availH + 1) {
+            best = mid;
+            lo = mid;
+          } else {
+            hi = mid;
+          }
+        }
+        applyFontMetrics(best);
+        elReader.scrollTop = 0;
+      }
+
       function applyFont() {
-        document.documentElement.style.setProperty('--read-size', fontSize + 'px');
+        if (autoFit) {
+          fitSlideToScreen();
+        } else {
+          applyFontMetrics(fontSize);
+        }
       }
 
       function appendFormattedParagraph(p, text) {
@@ -1697,6 +1758,8 @@
           item.classList.toggle('is-current', i === idx);
         });
 
+        fitSlideToScreen();
+        window.requestAnimationFrame(fitSlideToScreen);
         savePrefs();
       }
 
@@ -1821,6 +1884,7 @@
       elPronBtn.addEventListener('click', function () {
         showPron = showPron === 'on' ? 'off' : 'on';
         applyPron();
+        fitSlideToScreen();
         savePrefs();
         showToast(showPron === 'on' ? 'Kısaltma telaffuzları açıldı' : 'Telaffuz ipuçları gizlendi');
       });
@@ -1832,18 +1896,38 @@
       });
       elWakeLockBtn.addEventListener('click', toggleWakeLock);
 
-      elFontDec.addEventListener('click', function () {
-        fontSize = Math.max(13, fontSize - 1);
+      elAutoFit.addEventListener('click', function () {
+        autoFit = !autoFit;
+        applyAutoFitUI();
         applyFont();
         savePrefs();
-        showToast('Yazı boyutu: ' + fontSize + 'px');
+        showToast(autoFit ? 'Tek ekrana otomatik sığdırma açık' : 'Manuel yazı boyutu (' + fontSize + 'px)');
+      });
+
+      elFontDec.addEventListener('click', function () {
+        if (autoFit) {
+          const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--read-size')) || fontSize;
+          fontSize = Math.round(cur);
+          autoFit = false;
+          applyAutoFitUI();
+        }
+        fontSize = Math.max(10, fontSize - 1);
+        applyFont();
+        savePrefs();
+        showToast('Manuel yazı boyutu: ' + fontSize + 'px');
       });
 
       elFontInc.addEventListener('click', function () {
+        if (autoFit) {
+          const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--read-size')) || fontSize;
+          fontSize = Math.round(cur);
+          autoFit = false;
+          applyAutoFitUI();
+        }
         fontSize = Math.min(24, fontSize + 1);
         applyFont();
         savePrefs();
-        showToast('Yazı boyutu: ' + fontSize + 'px');
+        showToast('Manuel yazı boyutu: ' + fontSize + 'px');
       });
 
       elTheme.addEventListener('click', function () {
@@ -1852,6 +1936,14 @@
         savePrefs();
         showToast(theme === 'dark' ? 'Koyu Espresso Modu' : 'Aydınlık Krem Modu');
       });
+
+      let resizeTimer = null;
+      function handleViewportResize() {
+        if (resizeTimer) window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(fitSlideToScreen, 80);
+      }
+      window.addEventListener('resize', handleViewportResize, { passive: true });
+      window.addEventListener('orientationchange', handleViewportResize, { passive: true });
 
       let startX = 0;
       let startY = 0;
@@ -1881,7 +1973,7 @@
       applyTheme();
       applyPron();
       applyModeUI();
-      applyFont();
+      applyAutoFitUI();
       buildDrawer();
       renderTimer();
       renderSlide(idx);
